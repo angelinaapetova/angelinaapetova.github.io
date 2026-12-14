@@ -108,14 +108,43 @@
     .intro-link { margin-top: 18px; font-size: 12px; font-weight: 400; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; transition: opacity 150ms ease; }
     .intro-link:hover { opacity: 0.65; }
 
+    /* Новая секция соцсетей */
+    .social-section {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 80px 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+    .social-icons-large {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 60px;
+    }
+    .social-icons-large a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: opacity 200ms ease, transform 200ms ease;
+    }
+    .social-icons-large a:hover {
+      opacity: 0.6;
+      transform: translateY(-3px);
+    }
+    .social-icons-large a svg {
+      width: 56px;
+      height: 56px;
+    }
+
     .site-footer { max-width: 1440px; width: 100%; margin: auto 0 0; padding: 45px 50px 0; background-color: var(--bg-ivory); }
     .footer-bar { padding: 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
     .footer-copy { font-size: 11px; color: var(--muted-heading); }
     .footer-contacts { font-size: 12px; line-height: 15px; color: var(--ink); }
-    .footer-socials { display: flex; align-items: center; gap: 28px; }
-    .footer-socials a { display: inline-flex; align-items: center; justify-content: center; color: var(--ink); transition: opacity 150ms ease, transform 150ms ease; }
-    .footer-socials a:hover { opacity: 0.6; transform: translateY(-1px); }
-    .footer-socials a svg { width: 32px; height: 32px; }
     .lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--border-light); }
     .lang-btn { font-size: 12px; padding: 5px 12px; color: var(--muted-option); transition: color 150ms ease; }
     .lang-btn.is-active, .lang-btn:hover { color: var(--ink); }
@@ -193,6 +222,9 @@
       .product-title { font-size: 13px; line-height: 18px; }
       .product-price { font-size: 12px; }
       .intro-section { min-height: auto; padding: 64px 20px; }
+      .social-section { padding: 60px 20px; }
+      .social-icons-large { gap: 40px; }
+      .social-icons-large a svg { width: 48px; height: 48px; }
       .site-footer { padding: 40px 20px 0; }
       .footer-bar { justify-content: center; gap: 16px; flex-direction: column; align-items: center; }
       .full-page-view { padding: 30px 20px 60px; }
@@ -350,6 +382,18 @@
       <p class="intro-text" data-i18n="intro_text">The online gallery presents paintings by Angelina Aпетова — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form. Each painting is created on high-quality canvas and conveys a personal story through color, light, and composition.</p>
       <a href="#contacts" class="intro-link" data-i18n="intro_link">About the artist</a>
     </section>
+
+    <!-- Новая секция с крупными иконками соцсетей -->
+    <section class="social-section" id="socials">
+      <div class="social-icons-large">
+        <a href="https://www.instagram.com/lineaee_?lqvp=MWZ1YTFwN3R2dHRzbQ%3D%3D" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <a href="https://t.me/lineaeeee" target="_blank" rel="noopener" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </a>
+      </div>
+    </section>
   </main>
 
   <section id="productDetailView" class="full-page-view">
@@ -404,14 +448,6 @@
   <footer class="site-footer">
     <div class="footer-bar" id="contacts">
       <div class="footer-copy">© 2026 Angelina Aпетова. All rights reserved.</div>
-      <div class="footer-socials">
-        <a href="https://www.instagram.com/lineaee_?lqvp=MWZ1YTFwN3R2dHRzbQ%3D%3D" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-        </a>
-        <a href="https://t.me/lineaeeee" target="_blank" rel="noopener" aria-label="Telegram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-        </a>
-      </div>
       <div class="footer-contacts">
         <div>Novosibirsk, Russia</div>
       </div>
@@ -482,8 +518,6 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-
-    console.log('✅ Firebase initialized');
 
     let currentUser = null;
     let cart = [];
