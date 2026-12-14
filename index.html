@@ -109,25 +109,13 @@
     .intro-link:hover { opacity: 0.65; }
 
     .site-footer { max-width: 1440px; width: 100%; margin: auto 0 0; padding: 45px 50px 0; background-color: var(--bg-ivory); }
-    .footer-columns { display: grid; grid-template-columns: 1fr 200px 200px 185px; gap: 35px; }
-    .footer-heading { font-family: var(--font-serif); font-size: 23px; font-weight: 400; color: var(--ink); }
-    .footer-col-heading { font-family: var(--font-serif); font-size: 23px; font-weight: 400; color: var(--muted-option); margin-bottom: 18px; }
-    .newsletter-sub { margin-top: 6px; font-size: 11px; color: var(--ink); }
-    .newsletter-form { margin-top: 15px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
-    .newsletter-input { width: 210px; height: 36px; border: 1px solid var(--border-light); background: transparent; padding: 0 12px; font-size: 12px; color: var(--ink); }
-    .newsletter-input::placeholder { color: var(--muted-option); }
-    .newsletter-btn { height: 36px; background-color: var(--ink-dark-btn); color: var(--ink-white); font-size: 12px; padding: 10px 15px; display: inline-flex; align-items: center; justify-content: center; transition: background-color 120ms ease; }
-    .newsletter-btn:active { background-color: #000000; }
-    .footer-links { list-style: none; }
-    .footer-links li a { font-size: 12px; line-height: 20px; color: var(--ink); transition: opacity 150ms ease; }
-    .footer-links li a:hover { opacity: 0.6; }
-    .footer-bar { margin-top: 55px; padding: 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .footer-bar { padding: 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
     .footer-copy { font-size: 11px; color: var(--muted-heading); }
     .footer-contacts { font-size: 12px; line-height: 15px; color: var(--ink); }
-    .footer-socials { display: flex; align-items: center; gap: 20px; }
-    .footer-socials a { display: inline-flex; align-items: center; justify-content: center; color: var(--ink); transition: opacity 150ms ease; }
-    .footer-socials a:hover { opacity: 0.6; }
-    .footer-socials a svg { width: 20px; height: 20px; }
+    .footer-socials { display: flex; align-items: center; gap: 28px; }
+    .footer-socials a { display: inline-flex; align-items: center; justify-content: center; color: var(--ink); transition: opacity 150ms ease, transform 150ms ease; }
+    .footer-socials a:hover { opacity: 0.6; transform: translateY(-1px); }
+    .footer-socials a svg { width: 32px; height: 32px; }
     .lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--border-light); }
     .lang-btn { font-size: 12px; padding: 5px 12px; color: var(--muted-option); transition: color 150ms ease; }
     .lang-btn.is-active, .lang-btn:hover { color: var(--ink); }
@@ -184,7 +172,6 @@
     .loading-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    @media (max-width: 1100px) { .footer-columns { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
     @media (max-width: 700px) {
       .site-header { height: auto; padding: 12px 15px; flex-wrap: wrap; gap: 10px; }
       .header-nav { gap: 16px; order: 1; flex-wrap: wrap; }
@@ -207,10 +194,7 @@
       .product-price { font-size: 12px; }
       .intro-section { min-height: auto; padding: 64px 20px; }
       .site-footer { padding: 40px 20px 0; }
-      .footer-columns { grid-template-columns: repeat(2, 1fr); gap: 28px 20px; }
-      .footer-newsletter { grid-column: 1 / -1; }
-      .newsletter-input { flex: 1 1 180px; }
-      .footer-bar { margin-top: 36px; gap: 16px; flex-direction: column; align-items: flex-start; }
+      .footer-bar { justify-content: center; gap: 16px; flex-direction: column; align-items: center; }
       .full-page-view { padding: 30px 20px 60px; }
       .view-item { flex-direction: column; align-items: flex-start; gap: 15px; }
       .view-item img { width: 100%; height: 200px; }
@@ -295,9 +279,9 @@
         <div class="filter-col">
           <div class="filter-heading" data-i18n="filter_price">Price</div>
           <ul class="filter-list">
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="price:low"><span data-i18n="price_low">Up to €500</span><span class="chevron" aria-hidden="true">›</span></button></li>
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="price:mid"><span data-i18n="price_mid">€500 – €1000</span><span class="chevron" aria-hidden="true">›</span></button></li>
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="price:high"><span data-i18n="price_high">From €1000</span><span class="chevron" aria-hidden="true">›</span></button></li>
+            <li class="filter-item"><button type="button" class="filter-btn" data-filter="price:low"><span data-i18n="price_low">Up to 500 ₽</span><span class="chevron" aria-hidden="true">›</span></button></li>
+            <li class="filter-item"><button type="button" class="filter-btn" data-filter="price:mid"><span data-i18n="price_mid">500 – 1000 ₽</span><span class="chevron" aria-hidden="true">›</span></button></li>
+            <li class="filter-item"><button type="button" class="filter-btn" data-filter="price:high"><span data-i18n="price_high">From 1000 ₽</span><span class="chevron" aria-hidden="true">›</span></button></li>
           </ul>
         </div>
       </div>
@@ -318,7 +302,7 @@
           </div>
           <div class="product-meta">
             <div class="product-title">Painting "Autumn Strings"</div>
-            <div class="product-price">2 600<span class="currency">EUR</span></div>
+            <div class="product-price">2 600<span class="currency">RUB</span></div>
           </div>
         </div>
 
@@ -337,7 +321,7 @@
           </div>
           <div class="product-meta">
             <div class="product-title">Painting "Evening Ritual"</div>
-            <div class="product-price">2 900<span class="currency">EUR</span></div>
+            <div class="product-price">2 900<span class="currency">RUB</span></div>
           </div>
         </div>
 
@@ -356,7 +340,7 @@
           </div>
           <div class="product-meta">
             <div class="product-title">Painting "Portrait in Red Hoodie"</div>
-            <div class="product-price">3 400<span class="currency">EUR</span></div>
+            <div class="product-price">3 400<span class="currency">RUB</span></div>
           </div>
         </div>
       </div>
@@ -418,37 +402,6 @@
   </section>
 
   <footer class="site-footer">
-    <div class="footer-columns">
-      <div class="footer-newsletter">
-        <h3 class="footer-heading" data-i18n="footer_newsletter_title">Subscribe to the newsletter</h3>
-        <p class="newsletter-sub" data-i18n="footer_newsletter_sub">Get news about works, exhibitions, and special offers.</p>
-        <form class="newsletter-form" id="newsletterForm">
-          <input type="email" class="newsletter-input" placeholder="Your email" aria-label="Your email" required data-i18n-placeholder="email_placeholder">
-          <button type="submit" class="newsletter-btn" data-i18n="btn_subscribe">Subscribe</button>
-        </form>
-      </div>
-      <div>
-        <h4 class="footer-col-heading" data-i18n="footer_catalog">Catalog</h4>
-        <ul class="footer-links">
-          <li><a href="#" onclick="showView('mainView'); return false;" data-i18n="cat_all">All paintings</a></li>
-          <li><a href="#" onclick="showView('mainView'); return false;" data-i18n="cat_abstract">Abstract</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-col-heading" data-i18n="footer_about">About</h4>
-        <ul class="footer-links">
-          <li><a href="#intro" onclick="showView('mainView')" data-i18n="about_artist">About the artist</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="footer-col-heading" data-i18n="footer_support">Support</h4>
-        <ul class="footer-links">
-          <li><a href="#contacts" onclick="showView('mainView')" data-i18n="sup_delivery">Delivery and payment</a></li>
-          <li><a href="#contacts" onclick="showView('mainView')" data-i18n="sup_contacts">Contacts</a></li>
-        </ul>
-      </div>
-    </div>
-
     <div class="footer-bar" id="contacts">
       <div class="footer-copy">© 2026 Angelina Aпетова. All rights reserved.</div>
       <div class="footer-socials">
@@ -554,7 +507,7 @@
       document.getElementById('detailImage').src = card.dataset.img;
       document.getElementById('detailImage').alt = card.dataset.title;
       document.getElementById('detailTitle').textContent = card.dataset.title;
-      document.getElementById('detailPrice').innerHTML = `${Number(card.dataset.price).toLocaleString()} <span class="currency">EUR</span>`;
+      document.getElementById('detailPrice').innerHTML = `${Number(card.dataset.price).toLocaleString()} <span class="currency">RUB</span>`;
       document.getElementById('detailDesc').textContent = isRu ? card.dataset.descRu : card.dataset.descEn;
       
       const cartBtn = document.getElementById('detailCartBtn');
@@ -577,14 +530,9 @@
         collection_title: "Collection of paintings by<br>Angelina Aпетова", filter_style: "Style", filter_size: "Size", filter_price: "Price",
         style_minimalist: "Minimalist", style_abstract: "Abstract", style_contemporary: "Contemporary",
         size_small: "Small (up to 50 cm)", size_medium: "Medium (50–100 cm)", size_large: "Large (from 100 cm)",
-        price_low: "Up to €500", price_mid: "€500 – €1000", price_high: "From €1000",
+        price_low: "Up to 500 ₽", price_mid: "500 – 1000 ₽", price_high: "From 1000 ₽",
         intro_text: "The online gallery presents paintings by Angelina Aпетова — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form.",
         intro_link: "About the artist",
-        footer_newsletter_title: "Subscribe to the newsletter", footer_newsletter_sub: "Get news about works, exhibitions, and special offers.",
-        email_placeholder: "Your email", btn_subscribe: "Subscribe",
-        footer_catalog: "Catalog", cat_all: "All paintings", cat_abstract: "Abstract",
-        footer_about: "About", about_artist: "About the artist",
-        footer_support: "Support", sup_delivery: "Delivery and payment", sup_contacts: "Contacts",
         modal_cart_title: "Shopping Cart", modal_saved_title: "Saved Paintings", modal_auth_title: "Registration",
         form_name: "Name", form_email: "Email", form_password: "Password", btn_register: "Register", btn_login: "Log In", btn_logout: "Log Out", btn_checkout: "Proceed to Checkout",
         auth_have_account: "Already have an account?", auth_login_link: "Log In", auth_no_account: "Don't have an account?", auth_register_link: "Register",
@@ -598,14 +546,9 @@
         collection_title: "Коллекция картин<br>Ангелины Апетовой", filter_style: "Стиль", filter_size: "Размер", filter_price: "Цена",
         style_minimalist: "Минимализм", style_abstract: "Абстракция", style_contemporary: "Современное",
         size_small: "Малый (до 50 см)", size_medium: "Средний (50–100 см)", size_large: "Большой (от 100 см)",
-        price_low: "До €500", price_mid: "€500 – €1000", price_high: "От €1000",
+        price_low: "До 500 ₽", price_mid: "500 – 1000 ₽", price_high: "От 1000 ₽",
         intro_text: "Онлайн-галерея представляет картины Ангелины Апетовой — художницы, чьи работы сочетают поэтичность образов, эмоциональную глубину и утонченное чувство формы.",
         intro_link: "О художнице",
-        footer_newsletter_title: "Подписка на рассылку", footer_newsletter_sub: "Новости о работах, выставках и спецпредложениях.",
-        email_placeholder: "Ваш email", btn_subscribe: "Подписаться",
-        footer_catalog: "Каталог", cat_all: "Все картины", cat_abstract: "Абстракция",
-        footer_about: "О художнице", about_artist: "О художнице",
-        footer_support: "Поддержка", sup_delivery: "Доставка и оплата", sup_contacts: "Контакты",
         modal_cart_title: "Корзина", modal_saved_title: "Сохраненные", modal_auth_title: "Регистрация",
         form_name: "Имя", form_email: "Email", form_password: "Пароль", btn_register: "Зарегистрироваться", btn_login: "Войти", btn_logout: "Выйти", btn_checkout: "Перейти к оформлению",
         auth_have_account: "Уже есть аккаунт?", auth_login_link: "Войти", auth_no_account: "Нет аккаунта?", auth_register_link: "Зарегистрироваться",
@@ -714,7 +657,7 @@
           <img src="${item.img}" alt="${item.title}">
           <div class="view-item-info">
             <div class="view-item-title">${item.title}</div>
-            <div class="view-item-price">${Number(item.price).toLocaleString()} EUR</div>
+            <div class="view-item-price">${Number(item.price).toLocaleString()} RUB</div>
           </div>
           <div class="view-item-actions">
             <div class="remove-btn" onclick="window.toggleCart('${item.id}')">${currentLang === 'ru' ? 'Удалить' : 'Remove'}</div>
@@ -734,7 +677,7 @@
           <img src="${item.img}" alt="${item.title}">
           <div class="view-item-info">
             <div class="view-item-title">${item.title}</div>
-            <div class="view-item-price">${Number(item.price).toLocaleString()} EUR</div>
+            <div class="view-item-price">${Number(item.price).toLocaleString()} RUB</div>
           </div>
           <div class="view-item-actions">
             <div class="remove-btn" onclick="window.toggleSaved('${item.id}')">${currentLang === 'ru' ? 'Удалить' : 'Remove'}</div>
@@ -768,14 +711,12 @@
         const displayName = currentUser.displayName || currentUser.email.split('@')[0];
         document.getElementById('userGreeting').textContent = `${currentLang === 'ru' ? 'Привет' : 'Hello'}, ${displayName}!`;
         accountBtn.innerHTML = `<span class="user-greeting">${displayName.split(' ')[0]}</span>`;
-        console.log('✅ UI updated: logged in as', displayName);
       } else {
         formView.style.display = 'flex';
         document.querySelector('.auth-toggle').style.display = 'block';
         loggedInView.style.display = 'none';
         accountBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="9" cy="10" r="0.8" fill="currentColor"></circle><circle cx="15" cy="10" r="0.8" fill="currentColor"></circle><path d="M8.5 14.5c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"></path></svg>`;
         setAuthMode(isLoginMode);
-        console.log('✅ UI updated: logged out');
       }
     }
 
@@ -783,12 +724,11 @@
       isLoginMode = login;
       document.getElementById('authModalTitle').textContent = translations[currentLang][login ? 'btn_login' : 'modal_auth_title'];
       document.getElementById('nameGroup').style.display = login ? 'none' : 'flex';
-      document.getElementById('authName').required = !login; // 🔥 Ключевое исправление
+      document.getElementById('authName').required = !login;
       document.getElementById('authSubmitBtn').textContent = translations[currentLang][login ? 'btn_login' : 'btn_register'];
       document.getElementById('authToggleText').textContent = translations[currentLang][login ? 'auth_no_account' : 'auth_have_account'];
       document.getElementById('authToggleLink').textContent = translations[currentLang][login ? 'auth_register_link' : 'auth_login_link'];
       document.getElementById('authError').textContent = '';
-      console.log('🔄 Auth mode:', login ? 'login' : 'register');
     }
 
     document.getElementById('authToggleLink').addEventListener('click', () => setAuthMode(!isLoginMode));
@@ -802,7 +742,6 @@
       const submitBtn = document.getElementById('authSubmitBtn');
       const errorEl = document.getElementById('authError');
 
-      // Ручная валидация name при регистрации
       if (!isLoginMode && !name) {
         errorEl.textContent = translations[currentLang].err_name_required;
         return;
@@ -814,11 +753,8 @@
 
       try {
         if (isLoginMode) {
-          console.log('🔑 Attempting sign in for:', email);
           await signInWithEmailAndPassword(auth, email, password);
-          console.log('✅ Sign in successful');
         } else {
-          console.log('📝 Attempting registration for:', email);
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           if (name) {
             await updateProfile(cred.user, { displayName: name });
@@ -830,14 +766,12 @@
             saved: [],
             createdAt: new Date().toISOString()
           });
-          console.log('✅ Registration successful');
         }
       } catch (error) {
-        console.error('❌ Auth error:', error.code, error.message);
         let errMsg = translations[currentLang].err_generic;
         if (error.code === 'auth/email-already-in-use') {
           errMsg = translations[currentLang].err_email_used;
-          setAuthMode(true); // 🔥 Автоматически переключаем на вход
+          setAuthMode(true);
         }
         else if (error.code === 'auth/invalid-email') errMsg = translations[currentLang].err_invalid_email;
         else if (error.code === 'auth/weak-password') errMsg = translations[currentLang].err_weak_password;
@@ -853,11 +787,9 @@
       localStorage.setItem('cart', JSON.stringify(cart));
       localStorage.setItem('saved', JSON.stringify(saved));
       await signOut(auth);
-      console.log('👋 Logged out');
     });
 
     onAuthStateChanged(auth, async (user) => {
-      console.log('🔄 Auth state changed:', user ? user.email : 'null');
       currentUser = user;
       
       try {
@@ -869,7 +801,6 @@
             const data = userDoc.data();
             cart = Array.isArray(data.cart) ? data.cart : [];
             saved = Array.isArray(data.saved) ? data.saved : [];
-            console.log('📦 Loaded from Firestore:', cart.length, 'cart items,', saved.length, 'saved');
           } else {
             await setDoc(userRef, {
               name: user.displayName || user.email.split('@')[0],
@@ -880,7 +811,6 @@
             });
             cart = [];
             saved = [];
-            console.log('📦 Created new user document');
           }
           
           const localCart = JSON.parse(localStorage.getItem('cart') || '[]');
@@ -900,7 +830,6 @@
           
           if (needsSync) {
             await setDoc(userRef, { cart, saved }, { merge: true });
-            console.log('🔄 Merged localStorage data into Firestore');
           }
           
           localStorage.removeItem('cart');
@@ -910,7 +839,7 @@
           saved = JSON.parse(localStorage.getItem('saved') || '[]');
         }
       } catch (e) {
-        console.error('❌ Firestore load error:', e);
+        console.error('Firestore load error:', e);
       }
       
       updateBadges();
@@ -962,20 +891,6 @@
         if (!isActive) btn.classList.add('is-active');
       });
     });
-
-    const newsletterForm = document.getElementById('newsletterForm');
-    if (newsletterForm) {
-      newsletterForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const btn = newsletterForm.querySelector('.newsletter-btn');
-        const input = newsletterForm.querySelector('.newsletter-input');
-        if (btn && input) {
-          btn.textContent = currentLang === 'ru' ? 'Подписано!' : 'Subscribed!';
-          input.value = '';
-          setTimeout(() => { btn.textContent = translations[currentLang].btn_subscribe; }, 2500);
-        }
-      });
-    }
 
     updateLanguage();
   </script>
