@@ -13,14 +13,11 @@
       --bg-black: #050505;
       --img-hero: #d4d3cf;
       --img-canvas: #e4e2dc;
-      --img-interior: #c9c8c2;
       --ink: #080808;
       --ink-dark-btn: #111111;
       --ink-white: #ffffff;
       --muted-heading: #888888;
       --muted-option: #aaaaaa;
-      --muted-benefit-title: #cccccc;
-      --muted-fine: #bbbbbb;
       --border-light: #eeeeee;
       --border-toggle: #dddddd;
       --fill-grid-btn: #d1d1ce;
@@ -65,7 +62,6 @@
     /* HERO */
     .hero-section { max-width: 1440px; margin: 8px auto 0; padding: 0 50px; }
     .hero-frame { width: 100%; height: 645px; background-color: var(--img-hero); overflow: hidden; position: relative; }
-    /* Кадрирование hero-картины: scale убирает фон комнаты (окна по бокам, подоконник снизу) */
     .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.28); transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
     .hero-frame.is-settled img { transform: scale(1.18); }
     .hero-caption-row { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 70px; opacity: 0; transition: opacity 400ms ease; }
@@ -89,16 +85,14 @@
     .filter-btn:hover .chevron, .filter-btn.is-active .chevron { transform: translateX(3px); color: var(--ink); }
 
     .collection-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 16px; row-gap: 28px; }
-    .product-card { display: block; text-decoration: none; color: inherit; position: relative; cursor: pointer; }
-    /* Портретный мат = паспарту под вертикальные картины */
     .collection-grid .product-mat { height: 540px; }
+    .product-card { display: block; text-decoration: none; color: inherit; position: relative; cursor: pointer; }
     .product-mat { width: 100%; height: 420px; background-color: var(--img-canvas); box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.07); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; padding: 26px; }
     .product-canvas-wrap { width: 100%; height: 100%; overflow: hidden; position: relative; clip-path: inset(0 0 0 0); }
     .js-reveal-ready .product-canvas-wrap { clip-path: inset(100% 0 0 0); transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1); }
     .js-reveal-ready .product-card.is-revealed .product-canvas-wrap { clip-path: inset(0 0 0 0); }
     .js-reveal-ready .product-meta { opacity: 0; transition: opacity 500ms ease; }
     .js-reveal-ready .product-card.is-revealed .product-meta { opacity: 1; }
-    /* Кадрирование карточек: scale(1.15) сдвигает фон комнаты за края, картина остаётся в паспарту */
     .product-canvas-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.15); transition: transform 250ms ease; will-change: transform; }
     .product-card:hover .product-canvas-wrap img { transform: scale(1.2); }
     .product-title { margin-top: 10px; font-size: 15px; line-height: 21px; font-weight: 400; letter-spacing: 0.15px; color: var(--ink); }
@@ -129,8 +123,6 @@
     .newsletter-input::placeholder { color: var(--muted-option); }
     .newsletter-btn { height: 36px; background-color: var(--ink-dark-btn); color: var(--ink-white); font-size: 12px; padding: 10px 15px; display: inline-flex; align-items: center; justify-content: center; transition: background-color 120ms ease; }
     .newsletter-btn:active { background-color: #000000; }
-    .newsletter-fine { margin-top: 12px; font-size: 11px; color: var(--muted-fine); }
-    .newsletter-fine a { text-decoration: underline; }
     .footer-links { list-style: none; }
     .footer-links li a { font-size: 12px; line-height: 20px; color: var(--ink); transition: opacity 150ms ease; }
     .footer-links li a:hover { opacity: 0.6; }
@@ -192,9 +184,13 @@
     .form-group input:focus { border-color: var(--ink); outline: none; }
     .auth-submit { height: 44px; background: var(--ink-dark-btn); color: white; border: none; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: background 150ms; }
     .auth-submit:hover { background: #000; }
+    .auth-submit:disabled { opacity: 0.5; cursor: not-allowed; }
     .auth-toggle { text-align: center; font-size: 12px; color: var(--muted-heading); margin-top: 15px; }
     .auth-toggle span { color: var(--ink); text-decoration: underline; cursor: pointer; }
     .user-greeting { font-size: 14px; color: var(--accent); font-weight: 600; white-space: nowrap; text-align: center; margin-bottom: 20px;}
+    .auth-error { color: var(--accent); font-size: 12px; text-align: center; margin-top: 10px; min-height: 18px; }
+    .loading-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* RESPONSIVE */
     @media (max-width: 1100px) {
@@ -279,7 +275,6 @@
 
   <!-- MAIN VIEW -->
   <main id="mainView">
-    <!-- HERO -->
     <section class="hero-section" aria-label="Featured painting">
       <div class="hero-frame" id="heroFrame">
         <img src="paintings/hero.jpg" data-img="0" alt="Painting with two hands over a blue sea horizon by Angelina Apetova">
@@ -290,7 +285,6 @@
       </div>
     </section>
 
-    <!-- COLLECTION -->
     <section class="collection-section" id="collection">
       <h1 class="section-heading" data-i18n="collection_title">Collection of paintings by<br>Angelina Aпетова</h1>
 
@@ -322,7 +316,6 @@
       </div>
 
       <div class="collection-grid" id="collectionGrid">
-        <!-- Product 1: гитара -->
         <div class="product-card" data-id="p1" data-title='Painting "Autumn Strings"' data-price="2600" data-img="paintings/autumn-strings.jpg"
              data-desc-en="A warm autumn still life: an acoustic guitar resting among fiery maple leaves, a vintage cassette and a cup of tea. The painting captures the quiet mood of a season and the music hidden in everyday objects."
              data-desc-ru="Тёплый осенний натюрморт: акустическая гитара среди огненных кленовых листьев, старая кассета и чашка чая. Картина передаёт тихое настроение сезона и музыку, скрытую в повседневных вещах."
@@ -342,7 +335,6 @@
           </div>
         </div>
 
-        <!-- Product 2: туфли/шарф -->
         <div class="product-card" data-id="p2" data-title='Painting "Evening Ritual"' data-price="2900" data-img="paintings/evening-ritual.jpg"
              data-desc-en="An intimate composition of black heels, a star-patterned scarf, a French press and a vinyl record. The work speaks of personal style, slow evenings and the rituals that make a home."
              data-desc-ru="Интимная композиция из чёрных туфель, шарфа со звёздами, френч-пресса и виниловой пластинки. Работа говорит о личном стиле, неспешных вечерах и ритуалах, из которых складывается дом."
@@ -362,7 +354,6 @@
           </div>
         </div>
 
-        <!-- Product 3: портрет -->
         <div class="product-card" data-id="p3" data-title='Painting "Portrait in Red Hoodie"' data-price="3400" data-img="paintings/portrait-red.jpg"
              data-desc-en="A direct, calm portrait against a deep blue background. The red hoodie and the steady gaze create a quiet tension between warmth and distance — a study of presence and inner stillness."
              data-desc-ru="Прямой, спокойный портрет на глубоком синем фоне. Красное худи и уверенный взгляд создают тихое напряжение между теплом и дистанцией — исследование присутствия и внутренней неподвижности."
@@ -384,7 +375,6 @@
       </div>
     </section>
 
-    <!-- INTRO -->
     <section class="intro-section" id="intro">
       <p class="intro-text" data-i18n="intro_text">The online gallery presents paintings by Angelina Aпетова — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form. Each painting is created on high-quality canvas and conveys a personal story through color, light, and composition.</p>
       <a href="#contacts" class="intro-link" data-i18n="intro_link">About the artist</a>
@@ -512,9 +502,10 @@
         </div>
         <div class="form-group">
           <label for="authPassword" data-i18n="form_password">Password</label>
-          <input type="password" id="authPassword" required minlength="4">
+          <input type="password" id="authPassword" required minlength="6">
         </div>
         <button type="submit" class="auth-submit" id="authSubmitBtn" data-i18n="btn_register">Register</button>
+        <div class="auth-error" id="authError"></div>
       </form>
       <div class="auth-toggle">
         <span id="authToggleText" data-i18n="auth_have_account">Already have an account?</span> 
@@ -527,324 +518,492 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  <!-- FIREBASE + APP SCRIPT -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { 
+      getAuth, 
+      createUserWithEmailAndPassword, 
+      signInWithEmailAndPassword, 
+      signOut, 
+      onAuthStateChanged,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import { 
+      getFirestore, 
+      doc, 
+      setDoc, 
+      getDoc, 
+      updateDoc, 
+      arrayUnion, 
+      arrayRemove 
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-      // ==========================================
-      // 1. VIEW SWITCHING (SPA Logic)
-      // ==========================================
-      window.showView = function(viewId) {
-        document.getElementById('mainView').style.display = 'none';
-        document.getElementById('cartView').style.display = 'none';
-        document.getElementById('savedView').style.display = 'none';
-        document.getElementById('productDetailView').style.display = 'none';
-        document.getElementById(viewId).style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
+    const firebaseConfig = {
+      apiKey: "AIzaSyCX0irnfkawTg1dKB97oXrD6gGvMDTdK38",
+      authDomain: "angelina-apetova.firebaseapp.com",
+      projectId: "angelina-apetova",
+      storageBucket: "angelina-apetova.firebasestorage.app",
+      messagingSenderId: "70435061139",
+      appId: "1:70435061139:web:d6fd53ebc3f38af0113c66"
+    };
 
-      window.showProduct = function(id) {
-        const card = document.querySelector(`.product-card[data-id="${id}"]`);
-        if (!card) return;
-        const isRu = currentLang === 'ru';
-        document.getElementById('detailImage').src = card.dataset.img;
-        document.getElementById('detailImage').alt = card.dataset.title;
-        document.getElementById('detailTitle').textContent = card.dataset.title;
-        document.getElementById('detailPrice').innerHTML = `${Number(card.dataset.price).toLocaleString()} <span class="currency">EUR</span>`;
-        document.getElementById('detailDesc').textContent = isRu ? card.dataset.descRu : card.dataset.descEn;
-        const cartBtn = document.getElementById('detailCartBtn');
-        cartBtn.onclick = () => { toggleCartItem(id); };
-        const saveBtn = document.getElementById('detailSaveBtn');
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // ==========================================
+    // STATE
+    // ==========================================
+    let currentUser = null;
+    let cart = [];
+    let saved = [];
+    let isLoginMode = false;
+    let currentLang = localStorage.getItem('site_lang') || 'en';
+
+    // ==========================================
+    // VIEW SWITCHING
+    // ==========================================
+    window.showView = function(viewId) {
+      document.getElementById('mainView').style.display = 'none';
+      document.getElementById('cartView').style.display = 'none';
+      document.getElementById('savedView').style.display = 'none';
+      document.getElementById('productDetailView').style.display = 'none';
+      document.getElementById(viewId).style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.showProduct = function(id) {
+      const card = document.querySelector(`.product-card[data-id="${id}"]`);
+      if (!card) return;
+      const isRu = currentLang === 'ru';
+      document.getElementById('detailImage').src = card.dataset.img;
+      document.getElementById('detailImage').alt = card.dataset.title;
+      document.getElementById('detailTitle').textContent = card.dataset.title;
+      document.getElementById('detailPrice').innerHTML = `${Number(card.dataset.price).toLocaleString()} <span class="currency">EUR</span>`;
+      document.getElementById('detailDesc').textContent = isRu ? card.dataset.descRu : card.dataset.descEn;
+      
+      const cartBtn = document.getElementById('detailCartBtn');
+      cartBtn.onclick = () => { toggleCartItem(id); };
+      
+      const saveBtn = document.getElementById('detailSaveBtn');
+      saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
+      saveBtn.onclick = () => {
+        toggleSavedItem(id);
         saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
-        saveBtn.onclick = () => {
-          toggleSavedItem(id);
-          saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
-        };
-        showView('productDetailView');
       };
 
-      // ==========================================
-      // 2. LANGUAGE SWITCHER (I18N)
-      // ==========================================
-      const translations = {
-        en: {
-          nav_catalog: "Catalog", nav_about: "About", nav_contacts: "Contacts",
-          search_placeholder: "Search", hero_caption: "My paintings in your interior", hero_explore: "Explore the collection",
-          collection_title: "Collection of paintings by<br>Angelina Aпетова", filter_style: "Style", filter_size: "Size", filter_price: "Price",
-          style_minimalist: "Minimalist", style_abstract: "Abstract", style_contemporary: "Contemporary",
-          size_small: "Small (up to 50 cm)", size_medium: "Medium (50–100 cm)", size_large: "Large (from 100 cm)",
-          price_low: "Up to €500", price_mid: "€500 – €1000", price_high: "From €1000",
-          intro_text: "The online gallery presents paintings by Angelina Aпетова — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form. Each painting is created on high-quality canvas and conveys a personal story through color, light, and composition.",
-          intro_link: "About the artist",
-          footer_newsletter_title: "Subscribe to the newsletter", footer_newsletter_sub: "Get news about works, exhibitions, and special offers.",
-          email_placeholder: "Your email", btn_subscribe: "Subscribe",
-          footer_catalog: "Catalog", cat_all: "All paintings", cat_abstract: "Abstract",
-          footer_about: "About", about_artist: "About the artist",
-          footer_support: "Support", sup_delivery: "Delivery and payment", sup_contacts: "Contacts",
-          modal_cart_title: "Shopping Cart", modal_saved_title: "Saved Paintings", modal_auth_title: "Registration",
-          form_name: "Name", form_email: "Email", form_password: "Password", btn_register: "Register", btn_login: "Log In", btn_logout: "Log Out", btn_checkout: "Proceed to Checkout",
-          auth_have_account: "Already have an account?", auth_login_link: "Log In", auth_no_account: "Don't have an account?", auth_register_link: "Register",
-          empty_cart: "Your cart is empty", empty_saved: "No saved paintings yet", back_to_shop: "Continue shopping",
-          back_to_catalog: "Back to catalog", detail_description: "Description", btn_add_to_cart: "Add to Cart"
-        },
-        ru: {
-          nav_catalog: "Каталог", nav_about: "О художнице", nav_contacts: "Контакты",
-          search_placeholder: "Поиск", hero_caption: "Мои картины в вашем интерьере", hero_explore: "Смотреть коллекцию",
-          collection_title: "Коллекция картин<br>Ангелины Апетовой", filter_style: "Стиль", filter_size: "Размер", filter_price: "Цена",
-          style_minimalist: "Минимализм", style_abstract: "Абстракция", style_contemporary: "Современное",
-          size_small: "Малый (до 50 см)", size_medium: "Средний (50–100 см)", size_large: "Большой (от 100 см)",
-          price_low: "До €500", price_mid: "€500 – €1000", price_high: "От €1000",
-          intro_text: "Онлайн-галерея представляет картины Ангелины Апетовой — художницы, чьи работы сочетают поэтичность образов, эмоциональную глубину и утонченное чувство формы. Каждая картина создается на высококачественном холсте и передает личную историю через цвет, свет и композицию.",
-          intro_link: "О художнице",
-          footer_newsletter_title: "Подписка на рассылку", footer_newsletter_sub: "Новости о работах, выставках и спецпредложениях.",
-          email_placeholder: "Ваш email", btn_subscribe: "Подписаться",
-          footer_catalog: "Каталог", cat_all: "Все картины", cat_abstract: "Абстракция",
-          footer_about: "О художнице", about_artist: "О художнице",
-          footer_support: "Поддержка", sup_delivery: "Доставка и оплата", sup_contacts: "Контакты",
-          modal_cart_title: "Корзина", modal_saved_title: "Сохраненные", modal_auth_title: "Регистрация",
-          form_name: "Имя", form_email: "Email", form_password: "Пароль", btn_register: "Зарегистрироваться", btn_login: "Войти", btn_logout: "Выйти", btn_checkout: "Перейти к оформлению",
-          auth_have_account: "Уже есть аккаунт?", auth_login_link: "Войти", auth_no_account: "Нет аккаунта?", auth_register_link: "Зарегистрироваться",
-          empty_cart: "Корзина пуста", empty_saved: "Сохраненных картин пока нет", back_to_shop: "Вернуться к покупкам",
-          back_to_catalog: "Вернуться в каталог", detail_description: "Описание", btn_add_to_cart: "В корзину"
-        }
-      };
+      showView('productDetailView');
+    };
 
-      let currentLang = localStorage.getItem('site_lang') || 'en';
-
-      function updateLanguage() {
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-          const key = el.getAttribute('data-i18n');
-          if (translations[currentLang][key]) el.innerHTML = translations[currentLang][key];
-        });
-        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-          const key = el.getAttribute('data-i18n-placeholder');
-          if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
-        });
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-          btn.classList.toggle('is-active', btn.dataset.lang === currentLang);
-        });
-        renderCart();
-        renderSaved();
-        updateAuthUI();
+    // ==========================================
+    // LANGUAGE
+    // ==========================================
+    const translations = {
+      en: {
+        nav_catalog: "Catalog", nav_about: "About", nav_contacts: "Contacts",
+        search_placeholder: "Search", hero_caption: "My paintings in your interior", hero_explore: "Explore the collection",
+        collection_title: "Collection of paintings by<br>Angelina Aпетова", filter_style: "Style", filter_size: "Size", filter_price: "Price",
+        style_minimalist: "Minimalist", style_abstract: "Abstract", style_contemporary: "Contemporary",
+        size_small: "Small (up to 50 cm)", size_medium: "Medium (50–100 cm)", size_large: "Large (from 100 cm)",
+        price_low: "Up to €500", price_mid: "€500 – €1000", price_high: "From €1000",
+        intro_text: "The online gallery presents paintings by Angelina Aпетова — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form.",
+        intro_link: "About the artist",
+        footer_newsletter_title: "Subscribe to the newsletter", footer_newsletter_sub: "Get news about works, exhibitions, and special offers.",
+        email_placeholder: "Your email", btn_subscribe: "Subscribe",
+        footer_catalog: "Catalog", cat_all: "All paintings", cat_abstract: "Abstract",
+        footer_about: "About", about_artist: "About the artist",
+        footer_support: "Support", sup_delivery: "Delivery and payment", sup_contacts: "Contacts",
+        modal_cart_title: "Shopping Cart", modal_saved_title: "Saved Paintings", modal_auth_title: "Registration",
+        form_name: "Name", form_email: "Email", form_password: "Password", btn_register: "Register", btn_login: "Log In", btn_logout: "Log Out", btn_checkout: "Proceed to Checkout",
+        auth_have_account: "Already have an account?", auth_login_link: "Log In", auth_no_account: "Don't have an account?", auth_register_link: "Register",
+        empty_cart: "Your cart is empty", empty_saved: "No saved paintings yet", back_to_shop: "Continue shopping",
+        back_to_catalog: "Back to catalog", detail_description: "Description", btn_add_to_cart: "Add to Cart",
+        err_email_used: "This email is already registered", err_invalid_email: "Invalid email format", err_weak_password: "Password must be at least 6 characters", err_wrong_password: "Wrong email or password", err_generic: "An error occurred. Please try again."
+      },
+      ru: {
+        nav_catalog: "Каталог", nav_about: "О художнице", nav_contacts: "Контакты",
+        search_placeholder: "Поиск", hero_caption: "Мои картины в вашем интерьере", hero_explore: "Смотреть коллекцию",
+        collection_title: "Коллекция картин<br>Ангелины Апетовой", filter_style: "Стиль", filter_size: "Размер", filter_price: "Цена",
+        style_minimalist: "Минимализм", style_abstract: "Абстракция", style_contemporary: "Современное",
+        size_small: "Малый (до 50 см)", size_medium: "Средний (50–100 см)", size_large: "Большой (от 100 см)",
+        price_low: "До €500", price_mid: "€500 – €1000", price_high: "От €1000",
+        intro_text: "Онлайн-галерея представляет картины Ангелины Апетовой — художницы, чьи работы сочетают поэтичность образов, эмоциональную глубину и утонченное чувство формы.",
+        intro_link: "О художнице",
+        footer_newsletter_title: "Подписка на рассылку", footer_newsletter_sub: "Новости о работах, выставках и спецпредложениях.",
+        email_placeholder: "Ваш email", btn_subscribe: "Подписаться",
+        footer_catalog: "Каталог", cat_all: "Все картины", cat_abstract: "Абстракция",
+        footer_about: "О художнице", about_artist: "О художнице",
+        footer_support: "Поддержка", sup_delivery: "Доставка и оплата", sup_contacts: "Контакты",
+        modal_cart_title: "Корзина", modal_saved_title: "Сохраненные", modal_auth_title: "Регистрация",
+        form_name: "Имя", form_email: "Email", form_password: "Пароль", btn_register: "Зарегистрироваться", btn_login: "Войти", btn_logout: "Выйти", btn_checkout: "Перейти к оформлению",
+        auth_have_account: "Уже есть аккаунт?", auth_login_link: "Войти", auth_no_account: "Нет аккаунта?", auth_register_link: "Зарегистрироваться",
+        empty_cart: "Корзина пуста", empty_saved: "Сохраненных картин пока нет", back_to_shop: "Вернуться к покупкам",
+        back_to_catalog: "Вернуться в каталог", detail_description: "Описание", btn_add_to_cart: "В корзину",
+        err_email_used: "Этот email уже зарегистрирован", err_invalid_email: "Неверный формат email", err_weak_password: "Пароль должен быть не менее 6 символов", err_wrong_password: "Неверный email или пароль", err_generic: "Произошла ошибка. Попробуйте ещё раз."
       }
+    };
 
+    function updateLanguage() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) el.innerHTML = translations[currentLang][key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[currentLang][key]) el.placeholder = translations[currentLang][key];
+      });
       document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentLang = btn.dataset.lang;
-          localStorage.setItem('site_lang', currentLang);
-          updateLanguage();
-        });
+        btn.classList.toggle('is-active', btn.dataset.lang === currentLang);
       });
+      renderCart();
+      renderSaved();
+      updateAuthUI();
+    }
 
-      // ==========================================
-      // 3. CART & SAVED LOGIC
-      // ==========================================
-      let cart = JSON.parse(localStorage.getItem('cart')) || [];
-      let saved = JSON.parse(localStorage.getItem('saved')) || [];
-
-      function updateBadges() {
-        document.getElementById('cartBadge').classList.toggle('show', cart.length > 0);
-        document.getElementById('savedBadge').classList.toggle('show', saved.length > 0);
-      }
-
-      function toggleCartItem(id) {
-        const index = cart.findIndex(item => item.id === id);
-        if (index > -1) { cart.splice(index, 1); }
-        else {
-          const card = document.querySelector(`.product-card[data-id="${id}"]`);
-          cart.push({ id: id, title: card.dataset.title, price: card.dataset.price, img: card.dataset.img });
-        }
-        localStorage.setItem('cart', JSON.stringify(cart));
-        updateBadges(); renderCart();
-      }
-
-      function toggleSavedItem(id) {
-        const index = saved.findIndex(item => item.id === id);
-        const btn = document.querySelector(`.product-card[data-id="${id}"] .save-btn`);
-        if (index > -1) { saved.splice(index, 1); if(btn) btn.classList.remove('is-saved'); }
-        else {
-          const card = document.querySelector(`.product-card[data-id="${id}"]`);
-          saved.push({ id: id, title: card.dataset.title, price: card.dataset.price, img: card.dataset.img });
-          if(btn) btn.classList.add('is-saved');
-        }
-        localStorage.setItem('saved', JSON.stringify(saved));
-        updateBadges(); renderSaved();
-      }
-
-      function renderCart() {
-        const container = document.getElementById('cartItemsContainer');
-        const checkoutBtn = document.getElementById('checkoutBtn');
-        if (cart.length === 0) {
-          container.innerHTML = `<div class="empty-msg">${translations[currentLang].empty_cart}</div>`;
-          checkoutBtn.style.display = 'none'; return;
-        }
-        checkoutBtn.style.display = 'flex';
-        container.innerHTML = cart.map(item => `
-          <div class="view-item">
-            <img src="${item.img}" alt="${item.title}">
-            <div class="view-item-info">
-              <div class="view-item-title">${item.title}</div>
-              <div class="view-item-price">${Number(item.price).toLocaleString()} EUR</div>
-            </div>
-            <div class="view-item-actions">
-              <div class="remove-btn" onclick="window.toggleCart('${item.id}')">${currentLang === 'ru' ? 'Удалить' : 'Remove'}</div>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      function renderSaved() {
-        const container = document.getElementById('savedItemsContainer');
-        if (saved.length === 0) {
-          container.innerHTML = `<div class="empty-msg">${translations[currentLang].empty_saved}</div>`; return;
-        }
-        container.innerHTML = saved.map(item => `
-          <div class="view-item">
-            <img src="${item.img}" alt="${item.title}">
-            <div class="view-item-info">
-              <div class="view-item-title">${item.title}</div>
-              <div class="view-item-price">${Number(item.price).toLocaleString()} EUR</div>
-            </div>
-            <div class="view-item-actions">
-              <div class="remove-btn" onclick="window.toggleSaved('${item.id}')">${currentLang === 'ru' ? 'Удалить' : 'Remove'}</div>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      window.toggleCart = toggleCartItem;
-      window.toggleSaved = toggleSavedItem;
-
-      document.getElementById('collectionGrid').addEventListener('click', (e) => {
-        const cartBtn = e.target.closest('.cart-btn');
-        const saveBtn = e.target.closest('.save-btn');
-        if (cartBtn) { e.preventDefault(); e.stopPropagation(); toggleCartItem(cartBtn.closest('.product-card').dataset.id); }
-        if (saveBtn) { e.preventDefault(); e.stopPropagation(); toggleSavedItem(saveBtn.closest('.product-card').dataset.id); }
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.lang;
+        localStorage.setItem('site_lang', currentLang);
+        updateLanguage();
       });
+    });
 
-      document.getElementById('cartBtn').addEventListener('click', () => { renderCart(); showView('cartView'); });
-      document.getElementById('savedBtn').addEventListener('click', () => { renderSaved(); showView('savedView'); });
+    // ==========================================
+    // CART & SAVED (with Firebase sync)
+    // ==========================================
+    function updateBadges() {
+      document.getElementById('cartBadge').classList.toggle('show', cart.length > 0);
+      document.getElementById('savedBadge').classList.toggle('show', saved.length > 0);
+    }
 
-      // ==========================================
-      // 4. AUTH LOGIC
-      // ==========================================
-      let isLoginMode = false;
-
-      function updateAuthUI() {
-        const user = JSON.parse(localStorage.getItem('currentUser'));
-        const formView = document.getElementById('authForm');
-        const loggedInView = document.getElementById('loggedInView');
-        const accountBtn = document.getElementById('accountBtn');
-        if (user) {
-          formView.style.display = 'none';
-          document.querySelector('.auth-toggle').style.display = 'none';
-          loggedInView.style.display = 'block';
-          document.getElementById('userGreeting').textContent = `${currentLang === 'ru' ? 'Привет' : 'Hello'}, ${user.name}!`;
-          accountBtn.innerHTML = `<span class="user-greeting">${user.name.split(' ')[0]}</span>`;
-        } else {
-          formView.style.display = 'flex';
-          document.querySelector('.auth-toggle').style.display = 'block';
-          loggedInView.style.display = 'none';
-          accountBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="9" cy="10" r="0.8" fill="currentColor"></circle><circle cx="15" cy="10" r="0.8" fill="currentColor"></circle><path d="M8.5 14.5c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"></path></svg>`;
-          setAuthMode(isLoginMode);
-        }
-      }
-
-      function setAuthMode(login) {
-        isLoginMode = login;
-        document.getElementById('authModalTitle').textContent = translations[currentLang][login ? 'btn_login' : 'modal_auth_title'];
-        document.getElementById('nameGroup').style.display = login ? 'none' : 'flex';
-        document.getElementById('authSubmitBtn').textContent = translations[currentLang][login ? 'btn_login' : 'btn_register'];
-        document.getElementById('authToggleText').textContent = translations[currentLang][login ? 'auth_no_account' : 'auth_have_account'];
-        document.getElementById('authToggleLink').textContent = translations[currentLang][login ? 'auth_register_link' : 'auth_login_link'];
-      }
-
-      document.getElementById('authToggleLink').addEventListener('click', () => setAuthMode(!isLoginMode));
-      document.getElementById('accountBtn').addEventListener('click', () => { updateAuthUI(); document.getElementById('authModal').classList.add('is-open'); });
-
-      document.getElementById('authForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('authName').value;
-        const email = document.getElementById('authEmail').value;
-        const password = document.getElementById('authPassword').value;
-        if (isLoginMode) {
-          const storedUser = JSON.parse(localStorage.getItem('user_' + email));
-          if (storedUser && storedUser.password === password) {
-            localStorage.setItem('currentUser', JSON.stringify(storedUser)); updateAuthUI();
-          } else { alert(currentLang === 'ru' ? 'Неверный email или пароль' : 'Invalid email or password'); }
-        } else {
-          const newUser = { name, email, password };
-          localStorage.setItem('user_' + email, JSON.stringify(newUser));
-          localStorage.setItem('currentUser', JSON.stringify(newUser));
-          updateAuthUI();
-        }
-      });
-
-      document.getElementById('logoutBtn').addEventListener('click', () => { localStorage.removeItem('currentUser'); updateAuthUI(); });
-
-      document.querySelectorAll('[data-close-modal]').forEach(btn => {
-        btn.addEventListener('click', (e) => e.target.closest('.modal-overlay').classList.remove('is-open'));
-      });
-      document.getElementById('authModal').addEventListener('click', (e) => {
-        if (e.target.id === 'authModal') e.target.classList.remove('is-open');
-      });
-
-      // ==========================================
-      // 5. ANIMATIONS
-      // ==========================================
-      const heroFrame = document.getElementById('heroFrame');
-      const heroCaption = document.getElementById('heroCaption');
-      if (prefersReduced) {
-        heroFrame && heroFrame.classList.add('is-settled');
-        heroCaption && heroCaption.classList.add('is-visible');
+    async function toggleCartItem(id) {
+      const index = cart.findIndex(item => item.id === id);
+      let item;
+      if (index > -1) {
+        item = cart[index];
+        cart.splice(index, 1);
       } else {
-        requestAnimationFrame(() => heroFrame && heroFrame.classList.add('is-settled'));
-        setTimeout(() => heroCaption && heroCaption.classList.add('is-visible'), 500);
+        const card = document.querySelector(`.product-card[data-id="${id}"]`);
+        item = { id: id, title: card.dataset.title, price: card.dataset.price, img: card.dataset.img };
+        cart.push(item);
       }
 
-      if (!prefersReduced && 'IntersectionObserver' in window) {
-        document.documentElement.classList.add('js-reveal-ready');
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-revealed');
-            obs.unobserve(entry.target);
-          });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.product-card').forEach(el => observer.observe(el));
-      }
-
-      document.querySelectorAll('.filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const isActive = btn.classList.contains('is-active');
-          const list = btn.closest('.filter-list');
-          list && list.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
-          if (!isActive) btn.classList.add('is-active');
-        });
-      });
-
-      const newsletterForm = document.getElementById('newsletterForm');
-      if (newsletterForm) {
-        newsletterForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const btn = newsletterForm.querySelector('.newsletter-btn');
-          const input = newsletterForm.querySelector('.newsletter-input');
-          if (btn && input) {
-            btn.textContent = currentLang === 'ru' ? 'Подписано!' : 'Subscribed!';
-            input.value = '';
-            setTimeout(() => { btn.textContent = translations[currentLang].btn_subscribe; }, 2500);
+      if (currentUser) {
+        try {
+          const userDoc = doc(db, 'users', currentUser.uid);
+          if (index > -1) {
+            await updateDoc(userDoc, { cart: arrayRemove(item) });
+          } else {
+            await updateDoc(userDoc, { cart: arrayUnion(item) });
           }
-        });
+        } catch (e) {
+          console.error('Firebase cart update error:', e);
+        }
+      } else {
+        localStorage.setItem('cart', JSON.stringify(cart));
+      }
+      updateBadges();
+      renderCart();
+    }
+
+    async function toggleSavedItem(id) {
+      const index = saved.findIndex(item => item.id === id);
+      const btn = document.querySelector(`.product-card[data-id="${id}"] .save-btn`);
+      let item;
+      if (index > -1) {
+        item = saved[index];
+        saved.splice(index, 1);
+        if(btn) btn.classList.remove('is-saved');
+      } else {
+        const card = document.querySelector(`.product-card[data-id="${id}"]`);
+        item = { id: id, title: card.dataset.title, price: card.dataset.price, img: card.dataset.img };
+        saved.push(item);
+        if(btn) btn.classList.add('is-saved');
       }
 
-      // INIT
-      updateLanguage();
+      if (currentUser) {
+        try {
+          const userDoc = doc(db, 'users', currentUser.uid);
+          if (index > -1) {
+            await updateDoc(userDoc, { saved: arrayRemove(item) });
+          } else {
+            await updateDoc(userDoc, { saved: arrayUnion(item) });
+          }
+        } catch (e) {
+          console.error('Firebase saved update error:', e);
+        }
+      } else {
+        localStorage.setItem('saved', JSON.stringify(saved));
+      }
       updateBadges();
+      renderSaved();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="empty-msg">${translations[currentLang].empty_cart}</div>`;
+        checkoutBtn.style.display = 'none';
+        return;
+      }
+      checkoutBtn.style.display = 'flex';
+      container.innerHTML = cart.map(item => `
+        <div class="view-item">
+          <img src="${item.img}" alt="${item.title}">
+          <div class="view-item-info">
+            <div class="view-item-title">${item.title}</div>
+            <div class="view-item-price">${Number(item.price).toLocaleString()} EUR</div>
+          </div>
+          <div class="view-item-actions">
+            <div class="remove-btn" onclick="window.toggleCart('${item.id}')">${currentLang === 'ru' ? 'Удалить' : 'Remove'}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSaved() {
+      const container = document.getElementById('savedItemsContainer');
+      if (saved.length === 0) {
+        container.innerHTML = `<div class="empty-msg">${translations[currentLang].empty_saved}</div>`;
+        return;
+      }
+      container.innerHTML = saved.map(item => `
+        <div class="view-item">
+          <img src="${item.img}" alt="${item.title}">
+          <div class="view-item-info">
+            <div class="view-item-title">${item.title}</div>
+            <div class="view-item-price">${Number(item.price).toLocaleString()} EUR</div>
+          </div>
+          <div class="view-item-actions">
+            <div class="remove-btn" onclick="window.toggleSaved('${item.id}')">${currentLang === 'ru' ? 'Удалить' : 'Remove'}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.toggleCart = toggleCartItem;
+    window.toggleSaved = toggleSavedItem;
+
+    document.getElementById('collectionGrid').addEventListener('click', (e) => {
+      const cartBtn = e.target.closest('.cart-btn');
+      const saveBtn = e.target.closest('.save-btn');
+      if (cartBtn) { e.preventDefault(); e.stopPropagation(); toggleCartItem(cartBtn.closest('.product-card').dataset.id); }
+      if (saveBtn) { e.preventDefault(); e.stopPropagation(); toggleSavedItem(saveBtn.closest('.product-card').dataset.id); }
+    });
+
+    document.getElementById('cartBtn').addEventListener('click', () => { renderCart(); showView('cartView'); });
+    document.getElementById('savedBtn').addEventListener('click', () => { renderSaved(); showView('savedView'); });
+
+    // ==========================================
+    // AUTH (Firebase)
+    // ==========================================
+    function updateAuthUI() {
+      const formView = document.getElementById('authForm');
+      const loggedInView = document.getElementById('loggedInView');
+      const accountBtn = document.getElementById('accountBtn');
+
+      if (currentUser) {
+        formView.style.display = 'none';
+        document.querySelector('.auth-toggle').style.display = 'none';
+        loggedInView.style.display = 'block';
+        const displayName = currentUser.displayName || currentUser.email.split('@')[0];
+        document.getElementById('userGreeting').textContent = `${currentLang === 'ru' ? 'Привет' : 'Hello'}, ${displayName}!`;
+        accountBtn.innerHTML = `<span class="user-greeting">${displayName.split(' ')[0]}</span>`;
+      } else {
+        formView.style.display = 'flex';
+        document.querySelector('.auth-toggle').style.display = 'block';
+        loggedInView.style.display = 'none';
+        accountBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="9" cy="10" r="0.8" fill="currentColor"></circle><circle cx="15" cy="10" r="0.8" fill="currentColor"></circle><path d="M8.5 14.5c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"></path></svg>`;
+        setAuthMode(isLoginMode);
+      }
+    }
+
+    function setAuthMode(login) {
+      isLoginMode = login;
+      document.getElementById('authModalTitle').textContent = translations[currentLang][login ? 'btn_login' : 'modal_auth_title'];
+      document.getElementById('nameGroup').style.display = login ? 'none' : 'flex';
+      document.getElementById('authSubmitBtn').textContent = translations[currentLang][login ? 'btn_login' : 'btn_register'];
+      document.getElementById('authToggleText').textContent = translations[currentLang][login ? 'auth_no_account' : 'auth_have_account'];
+      document.getElementById('authToggleLink').textContent = translations[currentLang][login ? 'auth_register_link' : 'auth_login_link'];
+      document.getElementById('authError').textContent = '';
+    }
+
+    document.getElementById('authToggleLink').addEventListener('click', () => setAuthMode(!isLoginMode));
+    document.getElementById('accountBtn').addEventListener('click', () => { updateAuthUI(); document.getElementById('authModal').classList.add('is-open'); });
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('authName').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const errorEl = document.getElementById('authError');
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="loading-spinner"></span>${submitBtn.textContent}`;
+      errorEl.textContent = '';
+
+      try {
+        if (isLoginMode) {
+          await signInWithEmailAndPassword(auth, email, password);
+        } else {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) {
+            await updateProfile(cred.user, { displayName: name });
+          }
+          // Create user document in Firestore
+          await setDoc(doc(db, 'users', cred.user.uid), {
+            name: name || email.split('@')[0],
+            email: email,
+            cart: [],
+            saved: [],
+            createdAt: new Date().toISOString()
+          });
+        }
+      } catch (error) {
+        console.error('Auth error:', error);
+        let errMsg = translations[currentLang].err_generic;
+        if (error.code === 'auth/email-already-in-use') errMsg = translations[currentLang].err_email_used;
+        else if (error.code === 'auth/invalid-email') errMsg = translations[currentLang].err_invalid_email;
+        else if (error.code === 'auth/weak-password') errMsg = translations[currentLang].err_weak_password;
+        else if (error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') errMsg = translations[currentLang].err_wrong_password;
+        errorEl.textContent = errMsg;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = translations[currentLang][isLoginMode ? 'btn_login' : 'btn_register'];
+      }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      // Save local data before logout
+      localStorage.setItem('cart', JSON.stringify(cart));
+      localStorage.setItem('saved', JSON.stringify(saved));
+      await signOut(auth);
+    });
+
+    // Listen to auth state changes
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        // Load data from Firestore
+        try {
+          const userDoc = await getDoc(doc(db, 'users', user.uid));
+          if (userDoc.exists()) {
+            const data = userDoc.data();
+            cart = data.cart || [];
+            saved = data.saved || [];
+          } else {
+            // First login - create doc
+            await setDoc(doc(db, 'users', user.uid), {
+              name: user.displayName || user.email.split('@')[0],
+              email: user.email,
+              cart: [],
+              saved: [],
+              createdAt: new Date().toISOString()
+            });
+          }
+        } catch (e) {
+          console.error('Firestore load error:', e);
+        }
+        // Merge with localStorage data (in case user added items while logged out)
+        const localCart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const localSaved = JSON.parse(localStorage.getItem('saved') || '[]');
+        if (localCart.length > 0) {
+          localCart.forEach(item => {
+            if (!cart.find(c => c.id === item.id)) cart.push(item);
+          });
+          await updateDoc(doc(db, 'users', user.uid), { cart: cart });
+        }
+        if (localSaved.length > 0) {
+          localSaved.forEach(item => {
+            if (!saved.find(s => s.id === item.id)) saved.push(item);
+          });
+          await updateDoc(doc(db, 'users', user.uid), { saved: saved });
+        }
+        localStorage.removeItem('cart');
+        localStorage.removeItem('saved');
+      } else {
+        // Load from localStorage when logged out
+        cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        saved = JSON.parse(localStorage.getItem('saved') || '[]');
+      }
+      updateBadges();
+      renderCart();
+      renderSaved();
+      updateAuthUI();
+      // Update saved buttons state
       saved.forEach(item => {
         const btn = document.querySelector(`.product-card[data-id="${item.id}"] .save-btn`);
         if(btn) btn.classList.add('is-saved');
       });
-    })();
+      document.querySelectorAll('.product-card .save-btn').forEach(btn => {
+        const card = btn.closest('.product-card');
+        if (!saved.find(s => s.id === card.dataset.id)) {
+          btn.classList.remove('is-saved');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', (e) => e.target.closest('.modal-overlay').classList.remove('is-open'));
+    });
+    document.getElementById('authModal').addEventListener('click', (e) => {
+      if (e.target.id === 'authModal') e.target.classList.remove('is-open');
+    });
+
+    // ==========================================
+    // ANIMATIONS
+    // ==========================================
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const heroFrame = document.getElementById('heroFrame');
+    const heroCaption = document.getElementById('heroCaption');
+    if (prefersReduced) {
+      heroFrame && heroFrame.classList.add('is-settled');
+      heroCaption && heroCaption.classList.add('is-visible');
+    } else {
+      requestAnimationFrame(() => heroFrame && heroFrame.classList.add('is-settled'));
+      setTimeout(() => heroCaption && heroCaption.classList.add('is-visible'), 500);
+    }
+
+    if (!prefersReduced && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-reveal-ready');
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          obs.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.product-card').forEach(el => observer.observe(el));
+    }
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isActive = btn.classList.contains('is-active');
+        const list = btn.closest('.filter-list');
+        list && list.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
+        if (!isActive) btn.classList.add('is-active');
+      });
+    });
+
+    const newsletterForm = document.getElementById('newsletterForm');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const btn = newsletterForm.querySelector('.newsletter-btn');
+        const input = newsletterForm.querySelector('.newsletter-input');
+        if (btn && input) {
+          btn.textContent = currentLang === 'ru' ? 'Подписано!' : 'Subscribed!';
+          input.value = '';
+          setTimeout(() => { btn.textContent = translations[currentLang].btn_subscribe; }, 2500);
+        }
+      });
+    }
+
+    // INIT
+    updateLanguage();
   </script>
 </body>
 </html>
