@@ -41,7 +41,6 @@
     .u-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background-color: var(--ink); transform: scaleX(0); transform-origin: left center; transition: transform 180ms ease; }
     .u-link:hover::after, .u-link:focus-visible::after { transform: scaleX(1); }
 
-    /* HEADER */
     .site-header { max-width: 1440px; width: 100%; margin: 0 auto; height: 64px; padding: 0 50px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .header-nav { display: flex; align-items: center; gap: 29px; flex-shrink: 0; }
     .header-nav a { font-size: 12px; font-weight: 400; color: var(--ink); height: 44px; display: inline-flex; align-items: center; position: relative; }
@@ -59,7 +58,6 @@
     .icon-btn .badge.show { display: block; }
     .wordmark { font-family: var(--font-serif); font-size: 21px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); white-space: nowrap; height: 44px; display: inline-flex; align-items: center; }
 
-    /* HERO */
     .hero-section { max-width: 1440px; margin: 8px auto 0; padding: 0 50px; }
     .hero-frame { width: 100%; height: 645px; background-color: var(--img-hero); overflow: hidden; position: relative; }
     .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.28); transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
@@ -71,7 +69,6 @@
     .hero-explore::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background-color: var(--ink); transform: scaleX(0); transform-origin: left center; transition: transform 180ms ease; }
     .hero-explore:hover::after, .hero-explore:focus-visible::after { transform: scaleX(1); }
 
-    /* COLLECTION */
     .collection-section { max-width: 1440px; margin: 0 auto; padding: 70px 40px 0; }
     .section-heading { font-family: var(--font-serif); font-size: 40px; line-height: 46px; font-weight: 400; letter-spacing: -1px; color: var(--ink); }
     .filters-row { margin-top: 26px; display: flex; justify-content: space-between; gap: 24px; }
@@ -106,13 +103,11 @@
     .action-btn svg { width: 16px; height: 16px; }
     .action-btn.is-saved { background: var(--accent); color: white; border-color: var(--accent); }
 
-    /* INTRO */
     .intro-section { max-width: 1440px; margin: 0 auto; min-height: 500px; padding: 100px 10% 60px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; }
     .intro-text { max-width: 680px; font-size: 14px; line-height: 21px; font-weight: 400; color: var(--ink); text-indent: 25px; text-align: left; }
     .intro-link { margin-top: 18px; font-size: 12px; font-weight: 400; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; transition: opacity 150ms ease; }
     .intro-link:hover { opacity: 0.65; }
 
-    /* FOOTER */
     .site-footer { max-width: 1440px; width: 100%; margin: auto 0 0; padding: 45px 50px 0; background-color: var(--bg-ivory); }
     .footer-columns { display: grid; grid-template-columns: 1fr 200px 200px 185px; gap: 35px; }
     .footer-heading { font-family: var(--font-serif); font-size: 23px; font-weight: 400; color: var(--ink); }
@@ -137,7 +132,6 @@
     .lang-btn { font-size: 12px; padding: 5px 12px; color: var(--muted-option); transition: color 150ms ease; }
     .lang-btn.is-active, .lang-btn:hover { color: var(--ink); }
 
-    /* FULL PAGE VIEWS */
     .full-page-view { display: none; max-width: 1440px; width: 100%; margin: 0 auto; padding: 40px 50px 80px; min-height: 70vh; }
     .view-container { max-width: 800px; margin: 0 auto; }
     .view-container.wide { max-width: 900px; }
@@ -155,7 +149,6 @@
     .checkout-btn:hover, .add-to-cart-btn:hover { background-color: #000; }
     .empty-msg { text-align: center; color: var(--muted-heading); padding: 60px 0; font-size: 16px; font-style: italic; }
 
-    /* PRODUCT DETAIL */
     .product-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 20px; }
     .product-detail-image { background-color: var(--img-canvas); border-radius: 2px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 20px; }
     .product-detail-image img { width: 100%; height: 100%; max-height: 560px; object-fit: cover; object-position: center; transform: scale(1.12); border-radius: 1px; }
@@ -170,7 +163,6 @@
     .detail-actions .save-detail-btn.is-saved { background: var(--accent); color: white; border-color: var(--accent); }
     .detail-actions .save-detail-btn svg { width: 18px; height: 18px; }
 
-    /* AUTH MODAL */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 1000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 200ms ease; }
     .modal-overlay.is-open { display: flex; opacity: 1; }
     .modal-content { background: var(--bg-ivory); width: 90%; max-width: 450px; max-height: 90vh; border-radius: 4px; padding: 30px; position: relative; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
@@ -192,10 +184,7 @@
     .loading-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* RESPONSIVE */
-    @media (max-width: 1100px) {
-      .footer-columns { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
-    }
+    @media (max-width: 1100px) { .footer-columns { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
     @media (max-width: 700px) {
       .site-header { height: auto; padding: 12px 15px; flex-wrap: wrap; gap: 10px; }
       .header-nav { gap: 16px; order: 1; flex-wrap: wrap; }
@@ -239,7 +228,6 @@
 </head>
 <body>
 
-  <!-- HEADER -->
   <header class="site-header">
     <nav class="header-nav" aria-label="Main navigation">
       <a href="#" onclick="showView('mainView'); return false;" data-i18n="nav_catalog">Catalog</a>
@@ -273,7 +261,6 @@
     </div>
   </header>
 
-  <!-- MAIN VIEW -->
   <main id="mainView">
     <section class="hero-section" aria-label="Featured painting">
       <div class="hero-frame" id="heroFrame">
@@ -381,7 +368,6 @@
     </section>
   </main>
 
-  <!-- PRODUCT DETAIL VIEW -->
   <section id="productDetailView" class="full-page-view">
     <div class="view-container wide">
       <button class="back-btn" onclick="showView('mainView')">
@@ -408,7 +394,6 @@
     </div>
   </section>
 
-  <!-- CART FULL PAGE VIEW -->
   <section id="cartView" class="full-page-view">
     <div class="view-container">
       <button class="back-btn" onclick="showView('mainView')">
@@ -421,7 +406,6 @@
     </div>
   </section>
 
-  <!-- SAVED FULL PAGE VIEW -->
   <section id="savedView" class="full-page-view">
     <div class="view-container">
       <button class="back-btn" onclick="showView('mainView')">
@@ -433,7 +417,6 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-columns">
       <div class="footer-newsletter">
@@ -486,7 +469,6 @@
     </div>
   </footer>
 
-  <!-- AUTH MODAL -->
   <div class="modal-overlay" id="authModal">
     <div class="modal-content">
       <button class="modal-close" data-close-modal>&times;</button>
@@ -518,7 +500,6 @@
     </div>
   </div>
 
-  <!-- FIREBASE + APP SCRIPT -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     import { 
@@ -533,10 +514,7 @@
       getFirestore, 
       doc, 
       setDoc, 
-      getDoc, 
-      updateDoc, 
-      arrayUnion, 
-      arrayRemove 
+      getDoc
     } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -552,18 +530,14 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // ==========================================
-    // STATE
-    // ==========================================
+    console.log('✅ Firebase initialized');
+
     let currentUser = null;
     let cart = [];
     let saved = [];
     let isLoginMode = false;
     let currentLang = localStorage.getItem('site_lang') || 'en';
 
-    // ==========================================
-    // VIEW SWITCHING
-    // ==========================================
     window.showView = function(viewId) {
       document.getElementById('mainView').style.display = 'none';
       document.getElementById('cartView').style.display = 'none';
@@ -596,9 +570,6 @@
       showView('productDetailView');
     };
 
-    // ==========================================
-    // LANGUAGE
-    // ==========================================
     const translations = {
       en: {
         nav_catalog: "Catalog", nav_about: "About", nav_contacts: "Contacts",
@@ -669,9 +640,6 @@
       });
     });
 
-    // ==========================================
-    // CART & SAVED (with Firebase sync)
-    // ==========================================
     function updateBadges() {
       document.getElementById('cartBadge').classList.toggle('show', cart.length > 0);
       document.getElementById('savedBadge').classList.toggle('show', saved.length > 0);
@@ -691,12 +659,8 @@
 
       if (currentUser) {
         try {
-          const userDoc = doc(db, 'users', currentUser.uid);
-          if (index > -1) {
-            await updateDoc(userDoc, { cart: arrayRemove(item) });
-          } else {
-            await updateDoc(userDoc, { cart: arrayUnion(item) });
-          }
+          const userRef = doc(db, 'users', currentUser.uid);
+          await setDoc(userRef, { cart: cart }, { merge: true });
         } catch (e) {
           console.error('Firebase cart update error:', e);
         }
@@ -724,12 +688,8 @@
 
       if (currentUser) {
         try {
-          const userDoc = doc(db, 'users', currentUser.uid);
-          if (index > -1) {
-            await updateDoc(userDoc, { saved: arrayRemove(item) });
-          } else {
-            await updateDoc(userDoc, { saved: arrayUnion(item) });
-          }
+          const userRef = doc(db, 'users', currentUser.uid);
+          await setDoc(userRef, { saved: saved }, { merge: true });
         } catch (e) {
           console.error('Firebase saved update error:', e);
         }
@@ -796,9 +756,6 @@
     document.getElementById('cartBtn').addEventListener('click', () => { renderCart(); showView('cartView'); });
     document.getElementById('savedBtn').addEventListener('click', () => { renderSaved(); showView('savedView'); });
 
-    // ==========================================
-    // AUTH (Firebase)
-    // ==========================================
     function updateAuthUI() {
       const formView = document.getElementById('authForm');
       const loggedInView = document.getElementById('loggedInView');
@@ -811,12 +768,14 @@
         const displayName = currentUser.displayName || currentUser.email.split('@')[0];
         document.getElementById('userGreeting').textContent = `${currentLang === 'ru' ? 'Привет' : 'Hello'}, ${displayName}!`;
         accountBtn.innerHTML = `<span class="user-greeting">${displayName.split(' ')[0]}</span>`;
+        console.log('✅ UI updated: logged in as', displayName);
       } else {
         formView.style.display = 'flex';
         document.querySelector('.auth-toggle').style.display = 'block';
         loggedInView.style.display = 'none';
         accountBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="9" cy="10" r="0.8" fill="currentColor"></circle><circle cx="15" cy="10" r="0.8" fill="currentColor"></circle><path d="M8.5 14.5c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"></path></svg>`;
         setAuthMode(isLoginMode);
+        console.log('✅ UI updated: logged out');
       }
     }
 
@@ -847,13 +806,15 @@
 
       try {
         if (isLoginMode) {
+          console.log('🔑 Attempting sign in for:', email);
           await signInWithEmailAndPassword(auth, email, password);
+          console.log('✅ Sign in successful');
         } else {
+          console.log('📝 Attempting registration for:', email);
           const cred = await createUserWithEmailAndPassword(auth, email, password);
           if (name) {
             await updateProfile(cred.user, { displayName: name });
           }
-          // Create user document in Firestore
           await setDoc(doc(db, 'users', cred.user.uid), {
             name: name || email.split('@')[0],
             email: email,
@@ -861,9 +822,10 @@
             saved: [],
             createdAt: new Date().toISOString()
           });
+          console.log('✅ Registration successful');
         }
       } catch (error) {
-        console.error('Auth error:', error);
+        console.error('❌ Auth error:', error.code, error.message);
         let errMsg = translations[currentLang].err_generic;
         if (error.code === 'auth/email-already-in-use') errMsg = translations[currentLang].err_email_used;
         else if (error.code === 'auth/invalid-email') errMsg = translations[currentLang].err_invalid_email;
@@ -877,72 +839,82 @@
     });
 
     document.getElementById('logoutBtn').addEventListener('click', async () => {
-      // Save local data before logout
       localStorage.setItem('cart', JSON.stringify(cart));
       localStorage.setItem('saved', JSON.stringify(saved));
       await signOut(auth);
+      console.log('👋 Logged out');
     });
 
-    // Listen to auth state changes
+    // 🔥 КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ: весь блок в try/catch, updateAuthUI() вызывается в любом случае
     onAuthStateChanged(auth, async (user) => {
+      console.log('🔄 Auth state changed:', user ? user.email : 'null');
       currentUser = user;
-      if (user) {
-        // Load data from Firestore
-        try {
-          const userDoc = await getDoc(doc(db, 'users', user.uid));
+      
+      try {
+        if (user) {
+          const userRef = doc(db, 'users', user.uid);
+          const userDoc = await getDoc(userRef);
+          
           if (userDoc.exists()) {
             const data = userDoc.data();
-            cart = data.cart || [];
-            saved = data.saved || [];
+            cart = Array.isArray(data.cart) ? data.cart : [];
+            saved = Array.isArray(data.saved) ? data.saved : [];
+            console.log('📦 Loaded from Firestore:', cart.length, 'cart items,', saved.length, 'saved');
           } else {
-            // First login - create doc
-            await setDoc(doc(db, 'users', user.uid), {
+            // Документ не существует — создаём
+            await setDoc(userRef, {
               name: user.displayName || user.email.split('@')[0],
               email: user.email,
               cart: [],
               saved: [],
               createdAt: new Date().toISOString()
             });
+            cart = [];
+            saved = [];
+            console.log('📦 Created new user document');
           }
-        } catch (e) {
-          console.error('Firestore load error:', e);
+          
+          // Слияние с localStorage (если добавлял товары без входа)
+          const localCart = JSON.parse(localStorage.getItem('cart') || '[]');
+          const localSaved = JSON.parse(localStorage.getItem('saved') || '[]');
+          let needsSync = false;
+          
+          if (localCart.length > 0) {
+            localCart.forEach(item => {
+              if (!cart.find(c => c.id === item.id)) { cart.push(item); needsSync = true; }
+            });
+          }
+          if (localSaved.length > 0) {
+            localSaved.forEach(item => {
+              if (!saved.find(s => s.id === item.id)) { saved.push(item); needsSync = true; }
+            });
+          }
+          
+          if (needsSync) {
+            await setDoc(userRef, { cart, saved }, { merge: true });
+            console.log('🔄 Merged localStorage data into Firestore');
+          }
+          
+          localStorage.removeItem('cart');
+          localStorage.removeItem('saved');
+        } else {
+          cart = JSON.parse(localStorage.getItem('cart') || '[]');
+          saved = JSON.parse(localStorage.getItem('saved') || '[]');
         }
-        // Merge with localStorage data (in case user added items while logged out)
-        const localCart = JSON.parse(localStorage.getItem('cart') || '[]');
-        const localSaved = JSON.parse(localStorage.getItem('saved') || '[]');
-        if (localCart.length > 0) {
-          localCart.forEach(item => {
-            if (!cart.find(c => c.id === item.id)) cart.push(item);
-          });
-          await updateDoc(doc(db, 'users', user.uid), { cart: cart });
-        }
-        if (localSaved.length > 0) {
-          localSaved.forEach(item => {
-            if (!saved.find(s => s.id === item.id)) saved.push(item);
-          });
-          await updateDoc(doc(db, 'users', user.uid), { saved: saved });
-        }
-        localStorage.removeItem('cart');
-        localStorage.removeItem('saved');
-      } else {
-        // Load from localStorage when logged out
-        cart = JSON.parse(localStorage.getItem('cart') || '[]');
-        saved = JSON.parse(localStorage.getItem('saved') || '[]');
+      } catch (e) {
+        console.error('❌ Firestore load error:', e);
+        // Даже при ошибке продолжаем — UI должен обновиться
       }
+      
+      // 🔥 Это вызывается ВСЕГДА, независимо от ошибок выше
       updateBadges();
       renderCart();
       renderSaved();
       updateAuthUI();
-      // Update saved buttons state
-      saved.forEach(item => {
-        const btn = document.querySelector(`.product-card[data-id="${item.id}"] .save-btn`);
-        if(btn) btn.classList.add('is-saved');
-      });
+      
       document.querySelectorAll('.product-card .save-btn').forEach(btn => {
         const card = btn.closest('.product-card');
-        if (!saved.find(s => s.id === card.dataset.id)) {
-          btn.classList.remove('is-saved');
-        }
+        btn.classList.toggle('is-saved', saved.some(s => s.id === card.dataset.id));
       });
     });
 
@@ -953,9 +925,6 @@
       if (e.target.id === 'authModal') e.target.classList.remove('is-open');
     });
 
-    // ==========================================
-    // ANIMATIONS
-    // ==========================================
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const heroFrame = document.getElementById('heroFrame');
     const heroCaption = document.getElementById('heroCaption');
@@ -1002,7 +971,6 @@
       });
     }
 
-    // INIT
     updateLanguage();
   </script>
 </body>
