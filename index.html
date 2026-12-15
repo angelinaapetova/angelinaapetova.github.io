@@ -43,10 +43,22 @@
 
     .site-header { max-width: 1440px; width: 100%; margin: 0 auto; height: 64px; padding: 0 50px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
     .header-nav { display: flex; align-items: center; gap: 29px; flex-shrink: 0; }
-    .header-nav a { font-size: 12px; font-weight: 400; color: var(--ink); height: 44px; display: inline-flex; align-items: center; position: relative; }
+    .header-nav a { font-size: 12px; font-weight: 400; color: var(--ink); height: 44px; display: inline-flex; align-items: center; position: relative; cursor: pointer; }
     .header-nav a::after { content: ''; position: absolute; left: 0; bottom: 12px; width: 100%; height: 1px; background-color: var(--ink); transform: scaleX(0); transform-origin: left center; transition: transform 180ms ease; }
     .header-nav a:hover::after, .header-nav a:focus-visible::after { transform: scaleX(1); }
-    .header-search { width: 144px; height: 32px; border: 1px solid var(--border-light); border-radius: 2px; padding: 0 10px; display: flex; align-items: center; gap: 8px; background: transparent; flex-shrink: 0; }
+   .header-search { 
+  flex: 1;
+  max-width: 400px;
+  height: 32px; 
+  border: 1px solid var(--border-light); 
+  border-radius: 2px; 
+  padding: 0 10px; 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  background: transparent;
+  margin: 0 20px;
+}
     .header-search svg { width: 14px; height: 14px; color: var(--search-ink); flex-shrink: 0; }
     .header-search input { width: 100%; border: none; background: transparent; font-size: 12px; color: var(--ink); outline: none; }
     .header-right { display: flex; align-items: center; gap: 22px; flex-shrink: 0; }
@@ -56,12 +68,38 @@
     .icon-btn svg { width: 19px; height: 19px; }
     .icon-btn .badge { position: absolute; top: 8px; right: 4px; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: none; }
     .icon-btn .badge.show { display: block; }
-    .wordmark { font-family: var(--font-serif); font-size: 21px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); white-space: nowrap; height: 44px; display: inline-flex; align-items: center; }
+
+    .user-name-header {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--ink);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+      position: relative;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .user-name-header::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 12px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease;
+    }
+    .user-name-header:hover::after { transform: scaleX(1); }
+
+    .wordmark { font-family: var(--font-serif); font-size: 21px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); white-space: nowrap; height: 44px; display: inline-flex; align-items: center; cursor: pointer; }
 
     .hero-section { max-width: 1440px; margin: 8px auto 0; padding: 0 50px; }
     .hero-frame { width: 100%; height: 645px; background-color: var(--img-hero); overflow: hidden; position: relative; }
-    .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.28); transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
-    .hero-frame.is-settled img { transform: scale(1.18); }
+   .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transform: scale(1.18); transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
+.hero-frame.is-settled img { transform: scale(1.10); }
     .hero-caption-row { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 70px; opacity: 0; transition: opacity 400ms ease; }
     .hero-caption-row.is-visible { opacity: 1; }
     .hero-caption { font-size: 12px; font-weight: 400; color: var(--ink); }
@@ -71,15 +109,6 @@
 
     .collection-section { max-width: 1440px; margin: 0 auto; padding: 70px 40px 0; }
     .section-heading { font-family: var(--font-serif); font-size: 40px; line-height: 46px; font-weight: 400; letter-spacing: -1px; color: var(--ink); }
-    .filters-row { margin-top: 26px; display: flex; justify-content: space-between; gap: 24px; }
-    .filter-col { width: 280px; max-width: 100%; }
-    .filter-heading { font-size: 12px; font-weight: 400; color: var(--muted-heading); margin-bottom: 10px; }
-    .filter-list { list-style: none; }
-    .filter-item + .filter-item .filter-btn { border-top: none; }
-    .filter-btn { width: 100%; height: 32px; border: 1px solid var(--border-light); padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 400; color: var(--muted-option); text-align: left; transition: color 150ms ease, background-color 150ms ease; }
-    .filter-btn .chevron { font-size: 14px; line-height: 1; transition: transform 150ms ease, color 150ms ease; }
-    .filter-btn:hover, .filter-btn.is-active { color: var(--ink); }
-    .filter-btn:hover .chevron, .filter-btn.is-active .chevron { transform: translateX(3px); color: var(--ink); }
 
     .collection-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 16px; row-gap: 28px; }
     .collection-grid .product-mat { height: 540px; }
@@ -102,28 +131,35 @@
     .action-btn:hover { background: var(--ink); color: var(--ink-white); border-color: var(--ink); }
     .action-btn svg { width: 16px; height: 16px; }
     .action-btn.is-saved { background: var(--accent); color: white; border-color: var(--accent); }
+    .action-btn.is-in-cart { background: var(--accent); color: white; border-color: var(--accent); }
 
-    .intro-section { max-width: 1440px; margin: 0 auto; min-height: 500px; padding: 100px 10% 60px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; }
-    .intro-text { max-width: 680px; font-size: 14px; line-height: 21px; font-weight: 400; color: var(--ink); text-indent: 25px; text-align: left; }
+    .intro-section { max-width: 1440px; margin: 0 auto; padding: 100px 10% 20px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; }
+    .intro-text {
+      max-width: 680px;
+      font-size: 14px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink);
+      text-align: center;
+      text-indent: 0;
+      text-wrap: balance;
+    }
     .intro-link { margin-top: 18px; font-size: 12px; font-weight: 400; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; transition: opacity 150ms ease; }
     .intro-link:hover { opacity: 0.65; }
 
-    /* Новая секция соцсетей */
     .social-section {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 20px 10% 40px;
-  display: flex;
-  justify-content: center;
-}
-
-.social-icons-large {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 680px;
-  width: 100%;
-}
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 50px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .social-icons-large {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
     .social-icons-large a {
       display: inline-flex;
       align-items: center;
@@ -133,18 +169,40 @@
     }
     .social-icons-large a:hover {
       opacity: 0.6;
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
     .social-icons-large a svg {
-      width: 56px;
-      height: 56px;
+      width: 44px;
+      height: 44px;
     }
 
     .site-footer { max-width: 1440px; width: 100%; margin: auto 0 0; padding: 30px 50px 0; background-color: var(--bg-ivory); }
-    .footer-bar { padding: 28px 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-    .footer-copy { font-size: 11px; color: var(--muted-heading); }
-    .footer-contacts { font-size: 12px; line-height: 15px; color: var(--ink); }
-    .lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--border-light); }
+    .footer-bar {
+      padding: 28px 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    .footer-copy {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--muted-heading);
+      letter-spacing: 0;
+      justify-self: start;
+    }
+    .footer-contacts {
+      font-size: 12px;
+      line-height: 15px;
+      color: var(--ink);
+      justify-self: center;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-light);
+      justify-self: end;
+    }
     .lang-btn { font-size: 12px; padding: 5px 12px; color: var(--muted-option); transition: color 150ms ease; }
     .lang-btn.is-active, .lang-btn:hover { color: var(--ink); }
 
@@ -163,6 +221,12 @@
     .remove-btn:hover { opacity: 0.7; }
     .checkout-btn, .add-to-cart-btn { margin-top: 40px; width: 100%; height: 48px; background-color: var(--ink-dark-btn); color: var(--ink-white); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; transition: background-color 120ms ease; border: none; cursor: pointer; }
     .checkout-btn:hover, .add-to-cart-btn:hover { background-color: #000; }
+    .add-to-cart-btn.is-in-cart {
+      background: var(--accent);
+    }
+    .add-to-cart-btn.is-in-cart:hover {
+      background: #a04e2e;
+    }
     .empty-msg { text-align: center; color: var(--muted-heading); padding: 60px 0; font-size: 16px; font-style: italic; }
 
     .product-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 20px; }
@@ -179,26 +243,155 @@
     .detail-actions .save-detail-btn.is-saved { background: var(--accent); color: white; border-color: var(--accent); }
     .detail-actions .save-detail-btn svg { width: 18px; height: 18px; }
 
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 1000; display: none; align-items: center; justify-content: center; opacity: 0; transition: opacity 200ms ease; }
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(2px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
     .modal-overlay.is-open { display: flex; opacity: 1; }
-    .modal-content { background: var(--bg-ivory); width: 90%; max-width: 450px; max-height: 90vh; border-radius: 4px; padding: 30px; position: relative; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
-    .modal-close { position: absolute; top: 15px; right: 15px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--muted-heading); transition: color 150ms; }
+    .modal-content {
+      background: var(--bg-ivory);
+      width: 90%;
+      max-width: 420px;
+      border-radius: 2px;
+      padding: 50px 40px 40px;
+      position: relative;
+      overflow-y: auto;
+      box-shadow: none;
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--muted-heading);
+      transition: color 150ms;
+      background: none;
+      border: none;
+    }
     .modal-close:hover { color: var(--ink); }
-    .modal-title { font-family: var(--font-serif); font-size: 24px; margin-bottom: 20px; }
-    .auth-form { display: flex; flex-direction: column; gap: 15px; }
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 30px;
+      letter-spacing: 0.5px;
+      color: var(--ink);
+    }
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      text-align: left;
+    }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
-    .form-group label { font-size: 12px; color: var(--muted-heading); }
-    .form-group input { height: 40px; border: 1px solid var(--border-light); padding: 0 12px; font-size: 14px; border-radius: 2px; }
+    .form-group label { font-size: 12px; color: var(--muted-heading); font-weight: 400; letter-spacing: 0.3px; }
+    .form-group input {
+      height: 40px;
+      border: 1px solid var(--border-light);
+      background: transparent;
+      padding: 0 12px;
+      font-size: 14px;
+      color: var(--ink);
+      border-radius: 2px;
+    }
     .form-group input:focus { border-color: var(--ink); outline: none; }
-    .auth-submit { height: 44px; background: var(--ink-dark-btn); color: white; border: none; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 10px; transition: background 150ms; }
+    .auth-submit {
+      height: 44px;
+      background: var(--ink-dark-btn);
+      color: var(--ink-white);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 150ms;
+      border-radius: 2px;
+    }
     .auth-submit:hover { background: #000; }
     .auth-submit:disabled { opacity: 0.5; cursor: not-allowed; }
-    .auth-toggle { text-align: center; font-size: 12px; color: var(--muted-heading); margin-top: 15px; }
+    .auth-toggle {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted-heading);
+      margin-top: 20px;
+    }
     .auth-toggle span { color: var(--ink); text-decoration: underline; cursor: pointer; }
-    .user-greeting { font-size: 14px; color: var(--accent); font-weight: 600; white-space: nowrap; text-align: center; margin-bottom: 20px;}
-    .auth-error { color: var(--accent); font-size: 12px; text-align: center; margin-top: 10px; min-height: 18px; }
-    .loading-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; }
+    .auth-error {
+      color: var(--accent);
+      font-size: 12px;
+      text-align: center;
+      margin-top: 15px;
+      min-height: 18px;
+    }
+    .loading-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    #loggedInView { padding: 20px 0 10px; }
+    .user-greeting {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--ink);
+      margin-bottom: 30px;
+      letter-spacing: 0.3px;
+    }
+    #logoutBtn {
+      background: transparent !important;
+      color: var(--ink) !important;
+      border: none;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+      padding: 8px 20px;
+      height: auto;
+      margin: 0 auto;
+      display: block;
+      position: relative;
+      transition: opacity 150ms;
+      border-radius: 0;
+    }
+    #logoutBtn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms ease;
+    }
+    #logoutBtn:hover { opacity: 0.65; }
+    #logoutBtn:hover::after { transform: scaleX(1); }
 
     @media (max-width: 700px) {
       .site-header { height: auto; padding: 12px 15px; flex-wrap: wrap; gap: 10px; }
@@ -212,31 +405,34 @@
       .hero-caption-row { flex-direction: column; align-items: flex-start; gap: 8px; }
       .collection-section { padding: 48px 16px 0; }
       .section-heading { font-size: 30px; line-height: 36px; }
-      .filters-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-      .filter-col { width: auto; }
-      .filter-btn { height: 34px; font-size: 11px; padding: 6px 8px; }
       .collection-grid { grid-template-columns: repeat(2, 1fr); column-gap: 12px; row-gap: 22px; }
       .collection-grid .product-mat { height: 320px; }
       .product-mat { padding: 12px; }
       .product-title { font-size: 13px; line-height: 18px; }
       .product-price { font-size: 12px; }
-      .intro-section { min-height: auto; padding: 64px 20px; }
-      .social-section { padding: 60px 20px; }
-      .social-icons-large { gap: 40px; }
-      .social-icons-large a svg { width: 48px; height: 48px; }
-      .site-footer { padding: 40px 20px 0; }
-      .footer-bar { justify-content: center; gap: 16px; flex-direction: column; align-items: center; }
+      .intro-section { padding: 64px 20px 20px; }
+      .social-section { padding: 20px 20px 40px; }
+      .social-icons-large a svg { width: 36px; height: 36px; }
+      .site-footer { padding: 30px 20px 0; }
+      .footer-bar {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 16px;
+      }
+      .footer-copy, .footer-contacts, .lang-switch { justify-self: center; }
       .full-page-view { padding: 30px 20px 60px; }
       .view-item { flex-direction: column; align-items: flex-start; gap: 15px; }
       .view-item img { width: 100%; height: 200px; }
       .view-item-actions { width: 100%; flex-direction: row; justify-content: space-between; align-items: center; }
       .product-detail-grid { grid-template-columns: 1fr !important; gap: 30px; }
       .detail-heading { font-size: 28px; line-height: 34px; }
+      .modal-content { padding: 40px 25px 30px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .hero-caption-row, .js-reveal-ready .product-canvas-wrap, .js-reveal-ready .product-meta { transition: none !important; opacity: 1 !important; clip-path: none !important; }
-      .header-nav a::after, .hero-explore::after, .u-link::after { transition: none !important; }
+      .header-nav a::after, .hero-explore::after, .u-link::after, .user-name-header::after, #logoutBtn::after { transition: none !important; }
       .product-card:hover .product-canvas-wrap img { transform: scale(1.15); filter: brightness(1.06); }
     }
   </style>
@@ -245,9 +441,9 @@
 
   <header class="site-header">
     <nav class="header-nav" aria-label="Main navigation">
-      <a href="#" onclick="showView('mainView'); return false;" data-i18n="nav_catalog">Catalog</a>
-      <a href="#intro" onclick="showView('mainView')" data-i18n="nav_about">About</a>
-      <a href="#contacts" onclick="showView('mainView')" data-i18n="nav_contacts">Contacts</a>
+      <a onclick="showView('mainView', 'collection')" data-i18n="nav_catalog">Catalog</a>
+      <a onclick="showView('mainView', 'intro')" data-i18n="nav_about">About</a>
+      <a onclick="showView('mainView', 'contacts')" data-i18n="nav_contacts">Contacts</a>
     </nav>
 
     <div class="header-search" role="search">
@@ -272,7 +468,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="9" cy="10" r="0.8" fill="currentColor"></circle><circle cx="15" cy="10" r="0.8" fill="currentColor"></circle><path d="M8.5 14.5c1 1.5 2.2 2 3.5 2s2.5-.5 3.5-2"></path></svg>
         </button>
       </div>
-      <a href="#" class="wordmark" onclick="showView('mainView'); return false;">ANGELINA APETOVA</a>
+      <a class="wordmark" onclick="showView('mainView')">ANGELINA APETOVA</a>
     </div>
   </header>
 
@@ -290,42 +486,17 @@
     <section class="collection-section" id="collection">
       <h1 class="section-heading" data-i18n="collection_title">Collection of paintings by<br>Angelina Aпетова</h1>
 
-      <div class="filters-row" aria-label="Collection filters">
-        <div class="filter-col">
-          <div class="filter-heading" data-i18n="filter_style">Style</div>
-          <ul class="filter-list">
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="style:minimalist"><span data-i18n="style_minimalist">Minimalist</span><span class="chevron" aria-hidden="true">›</span></button></li>
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="style:abstract"><span data-i18n="style_abstract">Abstract</span><span class="chevron" aria-hidden="true">›</span></button></li>
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="style:contemporary"><span data-i18n="style_contemporary">Contemporary</span><span class="chevron" aria-hidden="true">›</span></button></li>
-          </ul>
-        </div>
-        <div class="filter-col">
-          <div class="filter-heading" data-i18n="filter_size">Size</div>
-          <ul class="filter-list">
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="size:small"><span data-i18n="size_small">Small (up to 50 cm)</span><span class="chevron" aria-hidden="true">›</span></button></li>
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="size:medium"><span data-i18n="size_medium">Medium (50–100 cm)</span><span class="chevron" aria-hidden="true">›</span></button></li>
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="size:large"><span data-i18n="size_large">Large (from 100 cm)</span><span class="chevron" aria-hidden="true">›</span></button></li>
-          </ul>
-        </div>
-        <div class="filter-col">
-          <div class="filter-heading" data-i18n="filter_price">Price</div>
-          <ul class="filter-list">
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="price:low"><span data-i18n="price_low">Up to 500 ₽</span><span class="chevron" aria-hidden="true">›</span></button></li>
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="price:mid"><span data-i18n="price_mid">500 – 1000 ₽</span><span class="chevron" aria-hidden="true">›</span></button></li>
-            <li class="filter-item"><button type="button" class="filter-btn" data-filter="price:high"><span data-i18n="price_high">From 1000 ₽</span><span class="chevron" aria-hidden="true">›</span></button></li>
-          </ul>
-        </div>
-      </div>
-
       <div class="collection-grid" id="collectionGrid">
+
+        <!-- Карточка 1 -->
         <div class="product-card" data-id="p1" data-title='Painting "Autumn Strings"' data-price="2600" data-img="paintings/autumn-strings.jpg"
              data-desc-en="A warm autumn still life: an acoustic guitar resting among fiery maple leaves, a vintage cassette and a cup of tea. The painting captures the quiet mood of a season and the music hidden in everyday objects."
              data-desc-ru="Тёплый осенний натюрморт: акустическая гитара среди огненных кленовых листьев, старая кассета и чашка чая. Картина передаёт тихое настроение сезона и музыку, скрытую в повседневных вещах."
              data-row="0" data-col="0" onclick="showProduct('p1')">
           <div class="product-mat">
-            <div class="product-actions" onclick="event.stopPropagation();">
-              <button class="action-btn save-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12v16l-6-4-6 4V4z"></path></svg></button>
-              <button class="action-btn cart-btn" aria-label="Add to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9h14l-1.5 10h-11L5 9z"></path><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg></button>
+            <div class="product-actions">
+              <button class="action-btn save-btn" onclick="event.stopPropagation(); window.toggleSaved('p1')" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12v16l-6-4-6 4V4z"></path></svg></button>
+              <button class="action-btn cart-btn" onclick="event.stopPropagation(); window.toggleCart('p1')" aria-label="Add to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9h14l-1.5 10h-11L5 9z"></path><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg></button>
             </div>
             <div class="product-canvas-wrap">
               <img src="paintings/autumn-strings.jpg" data-img="1" alt="Painting Autumn Strings">
@@ -337,14 +508,15 @@
           </div>
         </div>
 
+        <!-- Карточка 2 -->
         <div class="product-card" data-id="p2" data-title='Painting "Evening Ritual"' data-price="2900" data-img="paintings/evening-ritual.jpg"
              data-desc-en="An intimate composition of black heels, a star-patterned scarf, a French press and a vinyl record. The work speaks of personal style, slow evenings and the rituals that make a home."
              data-desc-ru="Интимная композиция из чёрных туфель, шарфа со звёздами, френч-пресса и виниловой пластинки. Работа говорит о личном стиле, неспешных вечерах и ритуалах, из которых складывается дом."
              data-row="0" data-col="1" onclick="showProduct('p2')">
           <div class="product-mat">
-            <div class="product-actions" onclick="event.stopPropagation();">
-              <button class="action-btn save-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12v16l-6-4-6 4V4z"></path></svg></button>
-              <button class="action-btn cart-btn" aria-label="Add to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9h14l-1.5 10h-11L5 9z"></path><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg></button>
+            <div class="product-actions">
+              <button class="action-btn save-btn" onclick="event.stopPropagation(); window.toggleSaved('p2')" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12v16l-6-4-6 4V4z"></path></svg></button>
+              <button class="action-btn cart-btn" onclick="event.stopPropagation(); window.toggleCart('p2')" aria-label="Add to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9h14l-1.5 10h-11L5 9z"></path><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg></button>
             </div>
             <div class="product-canvas-wrap">
               <img src="paintings/evening-ritual.jpg" data-img="1" alt="Painting Evening Ritual">
@@ -356,14 +528,15 @@
           </div>
         </div>
 
+        <!-- Карточка 3 -->
         <div class="product-card" data-id="p3" data-title='Painting "Portrait in Red Hoodie"' data-price="3400" data-img="paintings/portrait-red.jpg"
              data-desc-en="A direct, calm portrait against a deep blue background. The red hoodie and the steady gaze create a quiet tension between warmth and distance — a study of presence and inner stillness."
              data-desc-ru="Прямой, спокойный портрет на глубоком синем фоне. Красное худи и уверенный взгляд создают тихое напряжение между теплом и дистанцией — исследование присутствия и внутренней неподвижности."
              data-row="0" data-col="2" onclick="showProduct('p3')">
           <div class="product-mat">
-            <div class="product-actions" onclick="event.stopPropagation();">
-              <button class="action-btn save-btn" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12v16l-6-4-6 4V4z"></path></svg></button>
-              <button class="action-btn cart-btn" aria-label="Add to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9h14l-1.5 10h-11L5 9z"></path><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg></button>
+            <div class="product-actions">
+              <button class="action-btn save-btn" onclick="event.stopPropagation(); window.toggleSaved('p3')" aria-label="Save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h12v16l-6-4-6 4V4z"></path></svg></button>
+              <button class="action-btn cart-btn" onclick="event.stopPropagation(); window.toggleCart('p3')" aria-label="Add to cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9h14l-1.5 10h-11L5 9z"></path><path d="M9 9V7a3 3 0 0 1 6 0v2"></path></svg></button>
             </div>
             <div class="product-canvas-wrap">
               <img src="paintings/portrait-red.jpg" data-img="1" alt="Painting Portrait in Red Hoodie">
@@ -374,15 +547,15 @@
             <div class="product-price">3 400<span class="currency">RUB</span></div>
           </div>
         </div>
+
       </div>
     </section>
 
     <section class="intro-section" id="intro">
-      <p class="intro-text" data-i18n="intro_text">The online gallery presents paintings by Angelina Aпетова — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form. Each painting is created on high-quality canvas and conveys a personal story through color, light, and composition.</p>
+      <p class="intro-text" data-i18n="intro_text">The online gallery presents paintings by Angelina Aпетова — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form.</p>
       <a href="#contacts" class="intro-link" data-i18n="intro_link">About the artist</a>
     </section>
 
-    <!-- Новая секция с крупными иконками соцсетей -->
     <section class="social-section" id="socials">
       <div class="social-icons-large">
         <a href="https://www.instagram.com/lineaee_?lqvp=MWZ1YTFwN3R2dHRzbQ%3D%3D" target="_blank" rel="noopener" aria-label="Instagram">
@@ -397,7 +570,7 @@
 
   <section id="productDetailView" class="full-page-view">
     <div class="view-container wide">
-      <button class="back-btn" onclick="showView('mainView')">
+      <button class="back-btn" onclick="showView('mainView', 'collection')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         <span data-i18n="back_to_catalog">Back to catalog</span>
       </button>
@@ -423,7 +596,7 @@
 
   <section id="cartView" class="full-page-view">
     <div class="view-container">
-      <button class="back-btn" onclick="showView('mainView')">
+      <button class="back-btn" onclick="showView('mainView', 'collection')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         <span data-i18n="back_to_shop">Continue shopping</span>
       </button>
@@ -435,7 +608,7 @@
 
   <section id="savedView" class="full-page-view">
     <div class="view-container">
-      <button class="back-btn" onclick="showView('mainView')">
+      <button class="back-btn" onclick="showView('mainView', 'collection')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
         <span data-i18n="back_to_shop">Continue shopping</span>
       </button>
@@ -446,7 +619,7 @@
 
   <footer class="site-footer">
     <div class="footer-bar" id="contacts">
-      <div class="footer-copy">© 2026 Angelina Aпетова. All rights reserved.</div>
+      <div class="footer-copy">© 2026 Angelina Apetova. All rights reserved.</div>
       <div class="footer-contacts">
         <div>Novosibirsk, Russia</div>
       </div>
@@ -483,7 +656,7 @@
       </div>
       <div id="loggedInView" style="display: none;">
         <p class="user-greeting" id="userGreeting"></p>
-        <button class="auth-submit" id="logoutBtn" data-i18n="btn_logout" style="margin-top: 10px;">Log Out</button>
+        <button id="logoutBtn" data-i18n="btn_logout">Log Out</button>
       </div>
     </div>
   </div>
@@ -524,13 +697,21 @@
     let isLoginMode = false;
     let currentLang = localStorage.getItem('site_lang') || 'en';
 
-    window.showView = function(viewId) {
+    window.showView = function(viewId, scrollTo) {
       document.getElementById('mainView').style.display = 'none';
       document.getElementById('cartView').style.display = 'none';
       document.getElementById('savedView').style.display = 'none';
       document.getElementById('productDetailView').style.display = 'none';
       document.getElementById(viewId).style.display = 'block';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (scrollTo) {
+        setTimeout(() => {
+          const el = document.getElementById(scrollTo);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 50);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     };
 
     window.showProduct = function(id) {
@@ -544,26 +725,44 @@
       document.getElementById('detailDesc').textContent = isRu ? card.dataset.descRu : card.dataset.descEn;
       
       const cartBtn = document.getElementById('detailCartBtn');
-      cartBtn.onclick = () => { toggleCartItem(id); };
+      const isInCart = cart.some(item => item.id === id);
+      cartBtn.classList.toggle('is-in-cart', isInCart);
+      cartBtn.textContent = isInCart 
+        ? (currentLang === 'ru' ? 'В корзине' : 'In Cart') 
+        : translations[currentLang].btn_add_to_cart;
+      cartBtn.onclick = () => { toggleCartItem(id); updateProductDetailButtons(id); };
       
       const saveBtn = document.getElementById('detailSaveBtn');
       saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
       saveBtn.onclick = () => {
         toggleSavedItem(id);
-        saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
+        updateProductDetailButtons(id);
       };
 
       showView('productDetailView');
     };
 
+    // Обновление кнопок на странице товара (вызывается после изменения корзины/сохранённых)
+    function updateProductDetailButtons(id) {
+      const cartBtn = document.getElementById('detailCartBtn');
+      const saveBtn = document.getElementById('detailSaveBtn');
+      if (cartBtn) {
+        const isInCart = cart.some(item => item.id === id);
+        cartBtn.classList.toggle('is-in-cart', isInCart);
+        cartBtn.textContent = isInCart 
+          ? (currentLang === 'ru' ? 'В корзине' : 'In Cart') 
+          : translations[currentLang].btn_add_to_cart;
+      }
+      if (saveBtn) {
+        saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
+      }
+    }
+
     const translations = {
       en: {
         nav_catalog: "Catalog", nav_about: "About", nav_contacts: "Contacts",
         search_placeholder: "Search", hero_caption: "My paintings in your interior", hero_explore: "Explore the collection",
-        collection_title: "Collection of paintings by<br>Angelina Aпетова", filter_style: "Style", filter_size: "Size", filter_price: "Price",
-        style_minimalist: "Minimalist", style_abstract: "Abstract", style_contemporary: "Contemporary",
-        size_small: "Small (up to 50 cm)", size_medium: "Medium (50–100 cm)", size_large: "Large (from 100 cm)",
-        price_low: "Up to 500 ₽", price_mid: "500 – 1000 ₽", price_high: "From 1000 ₽",
+        collection_title: "Collection of paintings by<br>Angelina Aпетова",
         intro_text: "The online gallery presents paintings by Angelina Aпетова — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form.",
         intro_link: "About the artist",
         modal_cart_title: "Shopping Cart", modal_saved_title: "Saved Paintings", modal_auth_title: "Registration",
@@ -576,10 +775,7 @@
       ru: {
         nav_catalog: "Каталог", nav_about: "О художнице", nav_contacts: "Контакты",
         search_placeholder: "Поиск", hero_caption: "Мои картины в вашем интерьере", hero_explore: "Смотреть коллекцию",
-        collection_title: "Коллекция картин<br>Ангелины Апетовой", filter_style: "Стиль", filter_size: "Размер", filter_price: "Цена",
-        style_minimalist: "Минимализм", style_abstract: "Абстракция", style_contemporary: "Современное",
-        size_small: "Малый (до 50 см)", size_medium: "Средний (50–100 см)", size_large: "Большой (от 100 см)",
-        price_low: "До 500 ₽", price_mid: "500 – 1000 ₽", price_high: "От 1000 ₽",
+        collection_title: "Коллекция картин<br>Ангелины Апетовой",
         intro_text: "Онлайн-галерея представляет картины Ангелины Апетовой — художницы, чьи работы сочетают поэтичность образов, эмоциональную глубину и утонченное чувство формы.",
         intro_link: "О художнице",
         modal_cart_title: "Корзина", modal_saved_title: "Сохраненные", modal_auth_title: "Регистрация",
@@ -621,6 +817,16 @@
       document.getElementById('savedBadge').classList.toggle('show', saved.length > 0);
     }
 
+    // Обновляет визуальное состояние кнопок на карточках
+    function updateCardButtonsState(id) {
+      const card = document.querySelector(`.product-card[data-id="${id}"]`);
+      if (!card) return;
+      const cartBtn = card.querySelector('.cart-btn');
+      const saveBtn = card.querySelector('.save-btn');
+      if (cartBtn) cartBtn.classList.toggle('is-in-cart', cart.some(item => item.id === id));
+      if (saveBtn) saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
+    }
+
     async function toggleCartItem(id) {
       const index = cart.findIndex(item => item.id === id);
       let item;
@@ -645,21 +851,20 @@
       }
       updateBadges();
       renderCart();
+      updateCardButtonsState(id);
+      updateProductDetailButtons(id);
     }
 
     async function toggleSavedItem(id) {
       const index = saved.findIndex(item => item.id === id);
-      const btn = document.querySelector(`.product-card[data-id="${id}"] .save-btn`);
       let item;
       if (index > -1) {
         item = saved[index];
         saved.splice(index, 1);
-        if(btn) btn.classList.remove('is-saved');
       } else {
         const card = document.querySelector(`.product-card[data-id="${id}"]`);
         item = { id: id, title: card.dataset.title, price: card.dataset.price, img: card.dataset.img };
         saved.push(item);
-        if(btn) btn.classList.add('is-saved');
       }
 
       if (currentUser) {
@@ -674,6 +879,8 @@
       }
       updateBadges();
       renderSaved();
+      updateCardButtonsState(id);
+      updateProductDetailButtons(id);
     }
 
     function renderCart() {
@@ -722,13 +929,6 @@
     window.toggleCart = toggleCartItem;
     window.toggleSaved = toggleSavedItem;
 
-    document.getElementById('collectionGrid').addEventListener('click', (e) => {
-      const cartBtn = e.target.closest('.cart-btn');
-      const saveBtn = e.target.closest('.save-btn');
-      if (cartBtn) { e.preventDefault(); e.stopPropagation(); toggleCartItem(cartBtn.closest('.product-card').dataset.id); }
-      if (saveBtn) { e.preventDefault(); e.stopPropagation(); toggleSavedItem(saveBtn.closest('.product-card').dataset.id); }
-    });
-
     document.getElementById('cartBtn').addEventListener('click', () => { renderCart(); showView('cartView'); });
     document.getElementById('savedBtn').addEventListener('click', () => { renderSaved(); showView('savedView'); });
 
@@ -743,7 +943,7 @@
         loggedInView.style.display = 'block';
         const displayName = currentUser.displayName || currentUser.email.split('@')[0];
         document.getElementById('userGreeting').textContent = `${currentLang === 'ru' ? 'Привет' : 'Hello'}, ${displayName}!`;
-        accountBtn.innerHTML = `<span class="user-greeting">${displayName.split(' ')[0]}</span>`;
+        accountBtn.innerHTML = `<span class="user-name-header">${displayName.split(' ')[0]}</span>`;
       } else {
         formView.style.display = 'flex';
         document.querySelector('.auth-toggle').style.display = 'block';
@@ -880,9 +1080,13 @@
       renderSaved();
       updateAuthUI();
       
-      document.querySelectorAll('.product-card .save-btn').forEach(btn => {
-        const card = btn.closest('.product-card');
-        btn.classList.toggle('is-saved', saved.some(s => s.id === card.dataset.id));
+      // Обновляем состояние кнопок на всех карточках
+      document.querySelectorAll('.product-card').forEach(card => {
+        const id = card.dataset.id;
+        const cartBtn = card.querySelector('.cart-btn');
+        const saveBtn = card.querySelector('.save-btn');
+        if (cartBtn) cartBtn.classList.toggle('is-in-cart', cart.some(item => item.id === id));
+        if (saveBtn) saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
       });
     });
 
@@ -915,15 +1119,6 @@
       }, { threshold: 0.12 });
       document.querySelectorAll('.product-card').forEach(el => observer.observe(el));
     }
-
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const isActive = btn.classList.contains('is-active');
-        const list = btn.closest('.filter-list');
-        list && list.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
-        if (!isActive) btn.classList.add('is-active');
-      });
-    });
 
     updateLanguage();
   </script>
