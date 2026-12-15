@@ -209,14 +209,14 @@
     .intro-link { margin-top: 18px; font-size: 12px; font-weight: 400; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; transition: opacity 150ms ease; }
     .intro-link:hover { opacity: 0.65; }
 
-    .social-section { max-width: 1440px; margin: 0 auto; padding: 20px 50px 40px; display: flex; justify-content: center; }
+    .social-section { max-width: 1440px; margin: 0 auto; padding: 20px 50px; display: flex; justify-content: center; }
     .social-icons-large { display: flex; align-items: center; justify-content: center; gap: 40px; }
     .social-icons-large a { display: inline-flex; align-items: center; justify-content: center; color: var(--ink); transition: opacity 200ms ease, transform 200ms ease; }
     .social-icons-large a:hover { opacity: 0.6; transform: translateY(-2px); }
     .social-icons-large a svg { width: 44px; height: 44px; }
 
-    .site-footer { max-width: 1440px; width: 100%; margin: auto 0 0; padding: 30px 50px 0; background-color: var(--bg-ivory); }
-    .footer-bar { padding: 28px 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+    .site-footer { max-width: 1440px; width: 100%; margin: auto 0 0; padding: 0 50px; background-color: var(--bg-ivory); }
+    .footer-bar { padding: 20px 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
     .footer-copy { font-size: 11px; font-weight: 400; color: var(--muted-heading); letter-spacing: 0; justify-self: start; }
     .footer-contacts { font-size: 12px; line-height: 15px; color: var(--ink); justify-self: center; }
     .lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--border-light); justify-self: end; }
@@ -378,37 +378,16 @@
     #logoutBtn:hover { opacity: 0.65; }
     #logoutBtn:hover::after { transform: scaleX(1); }
 
-    /* Список заказов */
     .orders-list { display: flex; flex-direction: column; gap: 16px; text-align: left; max-height: 60vh; overflow-y: auto; padding-right: 4px; }
-    .order-card {
-      border: 1px solid var(--border-light);
-      border-radius: 2px;
-      padding: 16px;
-      background: var(--bg-ivory);
-    }
-    .order-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-light);
-    }
+    .order-card { border: 1px solid var(--border-light); border-radius: 2px; padding: 16px; background: var(--bg-ivory); }
+    .order-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border-light); }
     .order-card-date { font-size: 11px; color: var(--muted-heading); letter-spacing: 0.5px; }
     .order-card-total { font-size: 14px; font-weight: 600; color: var(--ink); }
     .order-card-row { font-size: 12px; color: var(--ink); margin-bottom: 4px; line-height: 18px; }
     .order-card-row strong { color: var(--muted-heading); font-weight: 400; margin-right: 6px; }
     .order-card-items { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-light); }
     .order-card-item { font-size: 12px; color: var(--ink); margin-bottom: 4px; }
-    .order-card-delete {
-      font-size: 11px;
-      color: var(--muted-option);
-      text-decoration: underline;
-      cursor: pointer;
-      margin-top: 10px;
-      display: inline-block;
-      transition: color 150ms;
-    }
+    .order-card-delete { font-size: 11px; color: var(--muted-option); text-decoration: underline; cursor: pointer; margin-top: 10px; display: inline-block; transition: color 150ms; }
     .order-card-delete:hover { color: var(--accent); }
     .orders-empty { text-align: center; color: var(--muted-heading); padding: 40px 0; font-style: italic; font-size: 14px; }
     .orders-loading { text-align: center; color: var(--muted-heading); padding: 40px 0; font-size: 14px; }
@@ -431,9 +410,9 @@
       .product-title { font-size: 13px; line-height: 18px; }
       .product-price { font-size: 12px; }
       .intro-section { padding: 64px 20px 20px; }
-      .social-section { padding: 20px 20px 40px; }
+      .social-section { padding: 20px 20px; }
       .social-icons-large a svg { width: 36px; height: 36px; }
-      .site-footer { padding: 30px 20px 0; }
+      .site-footer { padding: 0 20px; }
       .footer-bar { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }
       .footer-copy, .footer-contacts, .lang-switch { justify-self: center; }
       .full-page-view { padding: 30px 20px 60px; }
@@ -502,7 +481,7 @@
     </section>
 
     <section class="collection-section" id="collection">
-      <h1 class="section-heading" data-i18n="collection_title">Collection of paintings by<br>Angelina Aпетова</h1>
+      <h1 class="section-heading" data-i18n="collection_title">Collection of paintings by<br>Angelina Apetova</h1>
 
       <div class="collection-grid" id="collectionGrid">
         <div class="product-card" data-id="p1" data-title='Painting "Autumn Strings"' data-price="2600" data-img="paintings/autumn-strings.jpg"
@@ -855,7 +834,7 @@
     // ==========================================
     // ⚠️ ЗАМЕНИ НА СВОЙ EMAIL (под которым ты регистрировался)
     // ==========================================
-    const ADMIN_EMAIL = 'splaaaaaaaaaaaash420@gmail.com'; // ← вставь свой email
+    const ADMIN_EMAIL = 'YOUR_ADMIN_EMAIL_HERE'; // ← вставь свой email
 
     let currentUser = null;
     let cart = [];
@@ -922,8 +901,8 @@
       en: {
         nav_catalog: "Catalog", nav_about: "About", nav_contacts: "Contacts",
         search_placeholder: "Search", hero_caption: "My paintings in your interior", hero_explore: "Explore the collection",
-        collection_title: "Collection of paintings by<br>Angelina Aпетова",
-        intro_text: "The online gallery presents paintings by Angelina Aпетова — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form.",
+        collection_title: "Collection of paintings by<br>Angelina Apetova",
+        intro_text: "The online gallery presents paintings by Angelina Anetova — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form.",
         intro_link: "About the artist",
         modal_cart_title: "Shopping Cart", modal_saved_title: "Saved Paintings", modal_auth_title: "Registration",
         form_name: "Name", form_email: "Email", form_password: "Password", form_phone: "Phone", form_telegram: "Telegram", form_comment: "Comment",
@@ -937,7 +916,7 @@
         order_success: "Order sent! We will contact you soon.",
         order_error: "Error sending order. Please try again.",
         order_required: "Please fill in all required fields (Name, Email, Phone)",
-        order_date: "Date", order_name: "Name", order_email: "Email", order_phone: "Phone", order_telegram: "Telegram", order_comment: "Comment", order_total: "Total", order_items: "Items", order_delete: "Delete",
+        order_name: "Name", order_email: "Email", order_phone: "Phone", order_telegram: "Telegram", order_comment: "Comment", order_total: "Total", order_items: "Items", order_delete: "Delete",
         err_email_used: "This email is already registered. Please log in.", err_invalid_email: "Invalid email format", err_weak_password: "Password must be at least 6 characters", err_wrong_password: "Wrong email or password", err_generic: "An error occurred. Please try again.", err_name_required: "Please enter your name"
       },
       ru: {
@@ -958,7 +937,7 @@
         order_success: "Заказ отправлен! Мы свяжемся с вами в ближайшее время.",
         order_error: "Ошибка при отправке заказа. Пожалуйста, попробуйте ещё раз.",
         order_required: "Пожалуйста, заполните все обязательные поля (Имя, Email, Телефон)",
-        order_date: "Дата", order_name: "Имя", order_email: "Email", order_phone: "Телефон", order_telegram: "Telegram", order_comment: "Комментарий", order_total: "Итого", order_items: "Товары", order_delete: "Удалить",
+        order_name: "Имя", order_email: "Email", order_phone: "Телефон", order_telegram: "Telegram", order_comment: "Комментарий", order_total: "Итого", order_items: "Товары", order_delete: "Удалить",
         err_email_used: "Этот email уже зарегистрирован. Пожалуйста, войдите.", err_invalid_email: "Неверный формат email", err_weak_password: "Пароль должен быть не менее 6 символов", err_wrong_password: "Неверный email или пароль", err_generic: "Произошла ошибка. Попробуйте ещё раз.", err_name_required: "Пожалуйста, введите имя"
       }
     };
@@ -1121,7 +1100,6 @@
       const submitBtn = document.getElementById('checkoutSubmitBtn');
       const messageEl = document.getElementById('checkoutMessage');
       
-      // Обязательные поля: имя, email, телефон
       if (!name || !email || !phone) {
         messageEl.textContent = translations[currentLang].order_required;
         messageEl.className = 'checkout-message';
@@ -1241,7 +1219,6 @@
       if (!confirm(currentLang === 'ru' ? 'Удалить этот заказ?' : 'Delete this order?')) return;
       try {
         await deleteDoc(doc(db, 'orders', orderId));
-        // Перезагружаем список
         document.getElementById('adminOrdersBtn').click();
       } catch (error) {
         console.error('Order delete error:', error);
@@ -1263,7 +1240,6 @@
         document.getElementById('userGreeting').textContent = `${currentLang === 'ru' ? 'Привет' : 'Hello'}, ${displayName}!`;
         accountBtn.innerHTML = `<span class="user-name-header">${displayName.split(' ')[0]}</span>`;
         
-        // Показываем кнопку "View Orders" только админу
         if (adminOrdersBtn) {
           adminOrdersBtn.style.display = (currentUser.email === ADMIN_EMAIL) ? 'inline-block' : 'none';
         }
