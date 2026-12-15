@@ -32,35 +32,52 @@
     html { scroll-behavior: smooth; background-color: var(--bg-ivory); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
     body { background-color: var(--bg-ivory); color: var(--ink); font-family: var(--font-sans); font-size: 14px; line-height: 21px; overflow-x: hidden; display: flex; flex-direction: column; min-height: 100vh; }
     a { color: inherit; text-decoration: none; }
-    button, input { font-family: inherit; color: inherit; }
+    button, input, textarea { font-family: inherit; color: inherit; }
     button { background: none; border: none; cursor: pointer; }
     img { display: block; max-width: 100%; }
-    a:focus-visible, button:focus-visible, input:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
 
     .u-link { position: relative; display: inline-flex; align-items: center; }
     .u-link::after { content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background-color: var(--ink); transform: scaleX(0); transform-origin: left center; transition: transform 180ms ease; }
     .u-link:hover::after, .u-link:focus-visible::after { transform: scaleX(1); }
 
-    .site-header { max-width: 1440px; width: 100%; margin: 0 auto; height: 64px; padding: 0 50px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .site-header { max-width: 1440px; width: 100%; margin: 0 auto; height: 64px; padding: 0 50px; display: flex; align-items: center; justify-content: space-between; gap: 24px; position: relative; }
     .header-nav { display: flex; align-items: center; gap: 29px; flex-shrink: 0; }
     .header-nav a { font-size: 12px; font-weight: 400; color: var(--ink); height: 44px; display: inline-flex; align-items: center; position: relative; cursor: pointer; }
     .header-nav a::after { content: ''; position: absolute; left: 0; bottom: 12px; width: 100%; height: 1px; background-color: var(--ink); transform: scaleX(0); transform-origin: left center; transition: transform 180ms ease; }
     .header-nav a:hover::after, .header-nav a:focus-visible::after { transform: scaleX(1); }
-   .header-search { 
-  flex: 1;
-  max-width: 400px;
-  height: 32px; 
-  border: 1px solid var(--border-light); 
-  border-radius: 2px; 
-  padding: 0 10px; 
-  display: flex; 
-  align-items: center; 
-  gap: 8px; 
-  background: transparent;
-  margin: 0 20px;
-}
+    .header-search { 
+      flex: 1;
+      max-width: 400px;
+      height: 32px; 
+      border: 1px solid var(--border-light); 
+      border-radius: 2px; 
+      padding: 0 10px; 
+      display: flex; 
+      align-items: center; 
+      gap: 8px; 
+      background: transparent;
+      margin: 0 20px;
+      position: relative;
+    }
     .header-search svg { width: 14px; height: 14px; color: var(--search-ink); flex-shrink: 0; }
     .header-search input { width: 100%; border: none; background: transparent; font-size: 12px; color: var(--ink); outline: none; }
+    .header-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .search-clear {
+      display: none;
+      width: 16px;
+      height: 16px;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted-option);
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: color 150ms;
+    }
+    .search-clear:hover { color: var(--ink); }
+    .search-clear.show { display: inline-flex; }
     .header-right { display: flex; align-items: center; gap: 22px; flex-shrink: 0; }
     .header-icons { display: flex; align-items: center; gap: 22px; }
     .icon-btn { width: 32px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--icon-ink); transition: opacity 150ms ease; position: relative; }
@@ -68,6 +85,56 @@
     .icon-btn svg { width: 19px; height: 19px; }
     .icon-btn .badge { position: absolute; top: 8px; right: 4px; width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: none; }
     .icon-btn .badge.show { display: block; }
+
+    .search-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 8px;
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 100;
+      display: none;
+    }
+    .search-dropdown.show { display: block; }
+    .search-dropdown-item {
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background-color 150ms ease;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      gap: 12px;
+    }
+    .search-dropdown-item:last-child { border-bottom: none; }
+    .search-dropdown-item:hover { background-color: var(--img-canvas); }
+    .search-dropdown-item-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 2px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background-color: var(--img-canvas);
+    }
+    .search-dropdown-item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .search-dropdown-item-info { flex: 1; min-width: 0; }
+    .search-dropdown-item-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .search-dropdown-item-price { font-size: 12px; color: var(--muted-heading); }
+    .search-dropdown-empty { padding: 24px 16px; text-align: center; color: var(--muted-heading); font-size: 13px; }
 
     .user-name-header {
       font-size: 12px;
@@ -98,8 +165,8 @@
 
     .hero-section { max-width: 1440px; margin: 8px auto 0; padding: 0 50px; }
     .hero-frame { width: 100%; height: 645px; background-color: var(--img-hero); overflow: hidden; position: relative; }
-   .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transform: scale(1.18); transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
-.hero-frame.is-settled img { transform: scale(1.10); }
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; transform: scale(1.18); transition: transform 1200ms cubic-bezier(0.16, 1, 0.3, 1); will-change: transform; }
+    .hero-frame.is-settled img { transform: scale(1.10); }
     .hero-caption-row { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 70px; opacity: 0; transition: opacity 400ms ease; }
     .hero-caption-row.is-visible { opacity: 1; }
     .hero-caption { font-size: 12px; font-weight: 400; color: var(--ink); }
@@ -113,6 +180,7 @@
     .collection-grid { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 16px; row-gap: 28px; }
     .collection-grid .product-mat { height: 540px; }
     .product-card { display: block; text-decoration: none; color: inherit; position: relative; cursor: pointer; }
+    .product-card.is-hidden { display: none; }
     .product-mat { width: 100%; height: 420px; background-color: var(--img-canvas); box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.07); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; padding: 26px; }
     .product-canvas-wrap { width: 100%; height: 100%; overflow: hidden; position: relative; clip-path: inset(0 0 0 0); }
     .js-reveal-ready .product-canvas-wrap { clip-path: inset(100% 0 0 0); transition: clip-path 700ms cubic-bezier(0.22, 1, 0.36, 1); }
@@ -133,76 +201,25 @@
     .action-btn.is-saved { background: var(--accent); color: white; border-color: var(--accent); }
     .action-btn.is-in-cart { background: var(--accent); color: white; border-color: var(--accent); }
 
+    .no-results { display: none; text-align: center; padding: 60px 20px; color: var(--muted-heading); font-family: var(--font-serif); font-size: 20px; letter-spacing: 0.3px; }
+    .no-results.show { display: block; }
+
     .intro-section { max-width: 1440px; margin: 0 auto; padding: 100px 10% 20px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; }
-    .intro-text {
-      max-width: 680px;
-      font-size: 14px;
-      line-height: 22px;
-      font-weight: 400;
-      color: var(--ink);
-      text-align: center;
-      text-indent: 0;
-      text-wrap: balance;
-    }
+    .intro-text { max-width: 680px; font-size: 14px; line-height: 22px; font-weight: 400; color: var(--ink); text-align: center; text-indent: 0; text-wrap: balance; }
     .intro-link { margin-top: 18px; font-size: 12px; font-weight: 400; color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 1px; transition: opacity 150ms ease; }
     .intro-link:hover { opacity: 0.65; }
 
-    .social-section {
-      max-width: 1440px;
-      margin: 0 auto;
-      padding: 20px 50px 40px;
-      display: flex;
-      justify-content: center;
-    }
-    .social-icons-large {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 40px;
-    }
-    .social-icons-large a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-      transition: opacity 200ms ease, transform 200ms ease;
-    }
-    .social-icons-large a:hover {
-      opacity: 0.6;
-      transform: translateY(-2px);
-    }
-    .social-icons-large a svg {
-      width: 44px;
-      height: 44px;
-    }
+    .social-section { max-width: 1440px; margin: 0 auto; padding: 20px 50px 40px; display: flex; justify-content: center; }
+    .social-icons-large { display: flex; align-items: center; justify-content: center; gap: 40px; }
+    .social-icons-large a { display: inline-flex; align-items: center; justify-content: center; color: var(--ink); transition: opacity 200ms ease, transform 200ms ease; }
+    .social-icons-large a:hover { opacity: 0.6; transform: translateY(-2px); }
+    .social-icons-large a svg { width: 44px; height: 44px; }
 
     .site-footer { max-width: 1440px; width: 100%; margin: auto 0 0; padding: 30px 50px 0; background-color: var(--bg-ivory); }
-    .footer-bar {
-      padding: 28px 0;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 24px;
-    }
-    .footer-copy {
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--muted-heading);
-      letter-spacing: 0;
-      justify-self: start;
-    }
-    .footer-contacts {
-      font-size: 12px;
-      line-height: 15px;
-      color: var(--ink);
-      justify-self: center;
-    }
-    .lang-switch {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--border-light);
-      justify-self: end;
-    }
+    .footer-bar { padding: 28px 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; }
+    .footer-copy { font-size: 11px; font-weight: 400; color: var(--muted-heading); letter-spacing: 0; justify-self: start; }
+    .footer-contacts { font-size: 12px; line-height: 15px; color: var(--ink); justify-self: center; }
+    .lang-switch { display: inline-flex; align-items: center; border: 1px solid var(--border-light); justify-self: end; }
     .lang-btn { font-size: 12px; padding: 5px 12px; color: var(--muted-option); transition: color 150ms ease; }
     .lang-btn.is-active, .lang-btn:hover { color: var(--ink); }
 
@@ -221,12 +238,8 @@
     .remove-btn:hover { opacity: 0.7; }
     .checkout-btn, .add-to-cart-btn { margin-top: 40px; width: 100%; height: 48px; background-color: var(--ink-dark-btn); color: var(--ink-white); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; transition: background-color 120ms ease; border: none; cursor: pointer; }
     .checkout-btn:hover, .add-to-cart-btn:hover { background-color: #000; }
-    .add-to-cart-btn.is-in-cart {
-      background: var(--accent);
-    }
-    .add-to-cart-btn.is-in-cart:hover {
-      background: #a04e2e;
-    }
+    .add-to-cart-btn.is-in-cart { background: var(--accent); }
+    .add-to-cart-btn.is-in-cart:hover { background: #a04e2e; }
     .empty-msg { text-align: center; color: var(--muted-heading); padding: 60px 0; font-size: 16px; font-style: italic; }
 
     .product-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-top: 20px; }
@@ -245,10 +258,8 @@
 
     .modal-overlay {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       background: rgba(0,0,0,0.35);
       backdrop-filter: blur(2px);
       z-index: 1000;
@@ -270,40 +281,26 @@
       box-shadow: none;
       border: 1px solid var(--border-light);
       text-align: center;
+      max-height: 90vh;
     }
+    .modal-content.wide { max-width: 600px; }
     .modal-close {
       position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 28px;
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      top: 16px; right: 16px;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
       font-size: 22px;
       color: var(--muted-heading);
       transition: color 150ms;
-      background: none;
-      border: none;
+      background: none; border: none;
     }
     .modal-close:hover { color: var(--ink); }
-    .modal-title {
-      font-family: var(--font-serif);
-      font-size: 26px;
-      font-weight: 400;
-      margin-bottom: 30px;
-      letter-spacing: 0.5px;
-      color: var(--ink);
-    }
-    .auth-form {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-      text-align: left;
-    }
+    .modal-title { font-family: var(--font-serif); font-size: 26px; font-weight: 400; margin-bottom: 30px; letter-spacing: 0.5px; color: var(--ink); }
+
+    .auth-form, .checkout-form { display: flex; flex-direction: column; gap: 15px; text-align: left; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group label { font-size: 12px; color: var(--muted-heading); font-weight: 400; letter-spacing: 0.3px; }
-    .form-group input {
+    .form-group input, .form-group textarea {
       height: 40px;
       border: 1px solid var(--border-light);
       background: transparent;
@@ -312,8 +309,9 @@
       color: var(--ink);
       border-radius: 2px;
     }
-    .form-group input:focus { border-color: var(--ink); outline: none; }
-    .auth-submit {
+    .form-group textarea { height: 80px; padding: 10px 12px; resize: vertical; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--ink); outline: none; }
+    .auth-submit, .checkout-submit {
       height: 44px;
       background: var(--ink-dark-btn);
       color: var(--ink-white);
@@ -325,44 +323,33 @@
       transition: background 150ms;
       border-radius: 2px;
     }
-    .auth-submit:hover { background: #000; }
-    .auth-submit:disabled { opacity: 0.5; cursor: not-allowed; }
-    .auth-toggle {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted-heading);
-      margin-top: 20px;
-    }
+    .auth-submit:hover, .checkout-submit:hover { background: #000; }
+    .auth-submit:disabled, .checkout-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .auth-toggle { text-align: center; font-size: 12px; color: var(--muted-heading); margin-top: 20px; }
     .auth-toggle span { color: var(--ink); text-decoration: underline; cursor: pointer; }
-    .auth-error {
-      color: var(--accent);
-      font-size: 12px;
-      text-align: center;
-      margin-top: 15px;
-      min-height: 18px;
-    }
-    .loading-spinner {
-      display: inline-block;
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-top-color: white;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-      margin-right: 8px;
-      vertical-align: middle;
-    }
+    .auth-error, .checkout-message { color: var(--accent); font-size: 12px; text-align: center; margin-top: 15px; min-height: 18px; }
+    .checkout-message.success { color: #2d8a4e; }
+    .loading-spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; margin-right: 8px; vertical-align: middle; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     #loggedInView { padding: 20px 0 10px; }
-    .user-greeting {
-      font-family: var(--font-serif);
-      font-size: 18px;
+    .user-greeting { font-family: var(--font-serif); font-size: 18px; font-weight: 400; color: var(--ink); margin-bottom: 20px; letter-spacing: 0.3px; }
+    .admin-orders-btn {
+      display: inline-block;
+      font-size: 12px;
       font-weight: 400;
       color: var(--ink);
-      margin-bottom: 30px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.5px;
+      padding: 8px 20px;
+      margin: 10px auto 15px;
+      position: relative;
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      transition: background 150ms, border-color 150ms;
     }
+    .admin-orders-btn:hover { background: var(--img-canvas); border-color: var(--ink); }
     #logoutBtn {
       background: transparent !important;
       color: var(--ink) !important;
@@ -381,10 +368,8 @@
     #logoutBtn::after {
       content: '';
       position: absolute;
-      left: 0;
-      bottom: 4px;
-      width: 100%;
-      height: 1px;
+      left: 0; bottom: 4px;
+      width: 100%; height: 1px;
       background-color: var(--ink);
       transform: scaleX(0);
       transform-origin: left center;
@@ -393,11 +378,46 @@
     #logoutBtn:hover { opacity: 0.65; }
     #logoutBtn:hover::after { transform: scaleX(1); }
 
+    /* Список заказов */
+    .orders-list { display: flex; flex-direction: column; gap: 16px; text-align: left; max-height: 60vh; overflow-y: auto; padding-right: 4px; }
+    .order-card {
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+      padding: 16px;
+      background: var(--bg-ivory);
+    }
+    .order-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .order-card-date { font-size: 11px; color: var(--muted-heading); letter-spacing: 0.5px; }
+    .order-card-total { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .order-card-row { font-size: 12px; color: var(--ink); margin-bottom: 4px; line-height: 18px; }
+    .order-card-row strong { color: var(--muted-heading); font-weight: 400; margin-right: 6px; }
+    .order-card-items { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-light); }
+    .order-card-item { font-size: 12px; color: var(--ink); margin-bottom: 4px; }
+    .order-card-delete {
+      font-size: 11px;
+      color: var(--muted-option);
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-block;
+      transition: color 150ms;
+    }
+    .order-card-delete:hover { color: var(--accent); }
+    .orders-empty { text-align: center; color: var(--muted-heading); padding: 40px 0; font-style: italic; font-size: 14px; }
+    .orders-loading { text-align: center; color: var(--muted-heading); padding: 40px 0; font-size: 14px; }
+
     @media (max-width: 700px) {
       .site-header { height: auto; padding: 12px 15px; flex-wrap: wrap; gap: 10px; }
       .header-nav { gap: 16px; order: 1; flex-wrap: wrap; }
       .header-icons { gap: 12px; order: 2; }
-      .header-search { order: 3; width: 100%; flex: 1 1 100%; }
+      .header-search { order: 3; width: 100%; flex: 1 1 100%; max-width: none; margin: 0; }
       .header-right { display: contents; }
       .wordmark { order: 4; margin-left: auto; font-size: 18px; height: 36px; }
       .hero-section { padding: 0 16px; }
@@ -414,12 +434,7 @@
       .social-section { padding: 20px 20px 40px; }
       .social-icons-large a svg { width: 36px; height: 36px; }
       .site-footer { padding: 30px 20px 0; }
-      .footer-bar {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-        gap: 16px;
-      }
+      .footer-bar { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 16px; }
       .footer-copy, .footer-contacts, .lang-switch { justify-self: center; }
       .full-page-view { padding: 30px 20px 60px; }
       .view-item { flex-direction: column; align-items: flex-start; gap: 15px; }
@@ -428,6 +443,7 @@
       .product-detail-grid { grid-template-columns: 1fr !important; gap: 30px; }
       .detail-heading { font-size: 28px; line-height: 34px; }
       .modal-content { padding: 40px 25px 30px; }
+      .no-results { font-size: 16px; padding: 40px 20px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -451,7 +467,9 @@
         <circle cx="11" cy="11" r="7"></circle>
         <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
       </svg>
-      <input type="search" id="searchInput" placeholder="Search" aria-label="Search paintings" data-i18n-placeholder="search_placeholder">
+      <input type="text" id="searchInput" placeholder="Search" aria-label="Search paintings" data-i18n-placeholder="search_placeholder" autocomplete="off">
+      <span class="search-clear" id="searchClear" aria-label="Clear search">&times;</span>
+      <div class="search-dropdown" id="searchDropdown"></div>
     </div>
 
     <div class="header-right">
@@ -475,7 +493,7 @@
   <main id="mainView">
     <section class="hero-section" aria-label="Featured painting">
       <div class="hero-frame" id="heroFrame">
-        <img src="paintings/hero.jpg" data-img="0" alt="Painting with two hands over a blue sea horizon by Angelina Apetova">
+        <img src="paintings/hero.jpg" data-img="0" alt="Triptych of three green leaf paintings on golden background by Angelina Apetova">
       </div>
       <div class="hero-caption-row" id="heroCaption">
         <span class="hero-caption" data-i18n="hero_caption">My paintings in your interior</span>
@@ -487,8 +505,6 @@
       <h1 class="section-heading" data-i18n="collection_title">Collection of paintings by<br>Angelina Aпетова</h1>
 
       <div class="collection-grid" id="collectionGrid">
-
-        <!-- Карточка 1 -->
         <div class="product-card" data-id="p1" data-title='Painting "Autumn Strings"' data-price="2600" data-img="paintings/autumn-strings.jpg"
              data-desc-en="A warm autumn still life: an acoustic guitar resting among fiery maple leaves, a vintage cassette and a cup of tea. The painting captures the quiet mood of a season and the music hidden in everyday objects."
              data-desc-ru="Тёплый осенний натюрморт: акустическая гитара среди огненных кленовых листьев, старая кассета и чашка чая. Картина передаёт тихое настроение сезона и музыку, скрытую в повседневных вещах."
@@ -508,7 +524,6 @@
           </div>
         </div>
 
-        <!-- Карточка 2 -->
         <div class="product-card" data-id="p2" data-title='Painting "Evening Ritual"' data-price="2900" data-img="paintings/evening-ritual.jpg"
              data-desc-en="An intimate composition of black heels, a star-patterned scarf, a French press and a vinyl record. The work speaks of personal style, slow evenings and the rituals that make a home."
              data-desc-ru="Интимная композиция из чёрных туфель, шарфа со звёздами, френч-пресса и виниловой пластинки. Работа говорит о личном стиле, неспешных вечерах и ритуалах, из которых складывается дом."
@@ -528,7 +543,6 @@
           </div>
         </div>
 
-        <!-- Карточка 3 -->
         <div class="product-card" data-id="p3" data-title='Painting "Portrait in Red Hoodie"' data-price="3400" data-img="paintings/portrait-red.jpg"
              data-desc-en="A direct, calm portrait against a deep blue background. The red hoodie and the steady gaze create a quiet tension between warmth and distance — a study of presence and inner stillness."
              data-desc-ru="Прямой, спокойный портрет на глубоком синем фоне. Красное худи и уверенный взгляд создают тихое напряжение между теплом и дистанцией — исследование присутствия и внутренней неподвижности."
@@ -547,8 +561,9 @@
             <div class="product-price">3 400<span class="currency">RUB</span></div>
           </div>
         </div>
-
       </div>
+
+      <div class="no-results" id="noResults" data-i18n="no_results">No paintings found</div>
     </section>
 
     <section class="intro-section" id="intro">
@@ -630,6 +645,7 @@
     </div>
   </footer>
 
+  <!-- Модальное окно авторизации -->
   <div class="modal-overlay" id="authModal">
     <div class="modal-content">
       <button class="modal-close" data-close-modal>&times;</button>
@@ -656,26 +672,171 @@
       </div>
       <div id="loggedInView" style="display: none;">
         <p class="user-greeting" id="userGreeting"></p>
+        <button id="adminOrdersBtn" class="admin-orders-btn" style="display: none;" data-i18n="btn_view_orders">View Orders</button>
         <button id="logoutBtn" data-i18n="btn_logout">Log Out</button>
       </div>
     </div>
   </div>
 
+  <!-- Модальное окно оформления заказа -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-content">
+      <button class="modal-close" data-close-modal>&times;</button>
+      <h2 class="modal-title" data-i18n="checkout_title">Checkout</h2>
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <div class="form-group">
+          <label for="checkoutName" data-i18n="form_name">Name *</label>
+          <input type="text" id="checkoutName" required>
+        </div>
+        <div class="form-group">
+          <label for="checkoutEmail" data-i18n="form_email">Email *</label>
+          <input type="email" id="checkoutEmail" required>
+        </div>
+        <div class="form-group">
+          <label for="checkoutPhone" data-i18n="form_phone">Phone *</label>
+          <input type="tel" id="checkoutPhone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="form-group">
+          <label for="checkoutTelegram" data-i18n="form_telegram">Telegram</label>
+          <input type="text" id="checkoutTelegram" placeholder="@username (optional)">
+        </div>
+        <div class="form-group">
+          <label for="checkoutComment" data-i18n="form_comment">Comment</label>
+          <textarea id="checkoutComment" rows="3"></textarea>
+        </div>
+        <button type="submit" class="checkout-submit" id="checkoutSubmitBtn" data-i18n="btn_send_order">Send Order</button>
+        <div class="checkout-message" id="checkoutMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно просмотра заказов (только для админа) -->
+  <div class="modal-overlay" id="ordersModal">
+    <div class="modal-content wide">
+      <button class="modal-close" data-close-modal>&times;</button>
+      <h2 class="modal-title" data-i18n="orders_title">Orders</h2>
+      <div id="ordersContainer">
+        <div class="orders-loading" data-i18n="orders_loading">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- ОБЫЧНЫЙ SCRIPT — поиск с выпадающим списком -->
+  <!-- ========================================== -->
+  <script>
+    (function() {
+      console.log('🔍 Search script loaded');
+
+      window.performSearch = function(query) {
+        const normalized = (query || '').toLowerCase().trim().replace(/\s+/g, ' ');
+        const cards = document.querySelectorAll('#collectionGrid .product-card');
+        const dropdown = document.getElementById('searchDropdown');
+        const searchClear = document.getElementById('searchClear');
+        
+        if (searchClear) {
+          searchClear.classList.toggle('show', normalized.length > 0);
+        }
+        
+        if (!normalized) {
+          if (dropdown) { dropdown.classList.remove('show'); dropdown.innerHTML = ''; }
+          return;
+        }
+        
+        const words = normalized.split(' ');
+        const matches = [];
+        
+        cards.forEach(card => {
+          const id = card.dataset.id;
+          const title = card.dataset.title || '';
+          const price = card.dataset.price || '';
+          const img = card.dataset.img || '';
+          const descEn = (card.dataset.descEn || '').toLowerCase();
+          const descRu = (card.dataset.descRu || '').toLowerCase();
+          const haystack = title.toLowerCase() + ' ' + descEn + ' ' + descRu + ' ' + price;
+          
+          const matchesQuery = words.every(word => haystack.includes(word));
+          
+          if (matchesQuery) {
+            matches.push({ id: id, title: title, price: price, img: img });
+          }
+        });
+        
+        if (dropdown) {
+          if (matches.length > 0) {
+            dropdown.innerHTML = matches.map(item => `
+              <div class="search-dropdown-item" data-id="${item.id}">
+                <div class="search-dropdown-item-thumb">
+                  <img src="${item.img}" alt="${item.title}">
+                </div>
+                <div class="search-dropdown-item-info">
+                  <div class="search-dropdown-item-title">${item.title}</div>
+                  <div class="search-dropdown-item-price">${Number(item.price).toLocaleString()} RUB</div>
+                </div>
+              </div>
+            `).join('');
+            
+            dropdown.querySelectorAll('.search-dropdown-item').forEach(item => {
+              item.addEventListener('click', function() {
+                const id = this.dataset.id;
+                if (window.showProduct) window.showProduct(id);
+                dropdown.classList.remove('show');
+                dropdown.innerHTML = '';
+                const searchInput = document.getElementById('searchInput');
+                if (searchInput) { searchInput.value = ''; searchClear.classList.remove('show'); }
+              });
+            });
+            
+            dropdown.classList.add('show');
+          } else {
+            dropdown.innerHTML = '<div class="search-dropdown-empty">No paintings found</div>';
+            dropdown.classList.add('show');
+          }
+        }
+      };
+
+      function initSearch() {
+        const searchInput = document.getElementById('searchInput');
+        const searchClear = document.getElementById('searchClear');
+        const dropdown = document.getElementById('searchDropdown');
+        
+        if (!searchInput) { console.error('❌ searchInput not found!'); return; }
+        
+        searchInput.addEventListener('input', function(e) { window.performSearch(e.target.value); });
+        searchInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') { e.preventDefault(); window.performSearch(searchInput.value); }
+          if (e.key === 'Escape') { searchInput.value = ''; window.performSearch(''); searchInput.blur(); }
+        });
+        
+        if (searchClear) {
+          searchClear.addEventListener('click', function() { searchInput.value = ''; window.performSearch(''); searchInput.focus(); });
+        }
+        
+        document.addEventListener('click', function(e) {
+          if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) { dropdown.classList.remove('show'); }
+        });
+      }
+      
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSearch);
+      } else {
+        initSearch();
+      }
+    })();
+  </script>
+
+  <!-- ========================================== -->
+  <!-- MODULE SCRIPT — Firebase, заказы и логика -->
+  <!-- ========================================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     import { 
-      getAuth, 
-      createUserWithEmailAndPassword, 
-      signInWithEmailAndPassword, 
-      signOut, 
-      onAuthStateChanged,
-      updateProfile
+      getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, 
+      signOut, onAuthStateChanged, updateProfile
     } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
     import { 
-      getFirestore, 
-      doc, 
-      setDoc, 
-      getDoc
+      getFirestore, doc, setDoc, getDoc, 
+      collection, addDoc, getDocs, deleteDoc, query, orderBy
     } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -690,6 +851,11 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+
+    // ==========================================
+    // ⚠️ ЗАМЕНИ НА СВОЙ EMAIL (под которым ты регистрировался)
+    // ==========================================
+    const ADMIN_EMAIL = 'splaaaaaaaaaaaash420@gmail.com'; // ← вставь свой email
 
     let currentUser = null;
     let cart = [];
@@ -734,15 +900,11 @@
       
       const saveBtn = document.getElementById('detailSaveBtn');
       saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
-      saveBtn.onclick = () => {
-        toggleSavedItem(id);
-        updateProductDetailButtons(id);
-      };
+      saveBtn.onclick = () => { toggleSavedItem(id); updateProductDetailButtons(id); };
 
       showView('productDetailView');
     };
 
-    // Обновление кнопок на странице товара (вызывается после изменения корзины/сохранённых)
     function updateProductDetailButtons(id) {
       const cartBtn = document.getElementById('detailCartBtn');
       const saveBtn = document.getElementById('detailSaveBtn');
@@ -753,9 +915,7 @@
           ? (currentLang === 'ru' ? 'В корзине' : 'In Cart') 
           : translations[currentLang].btn_add_to_cart;
       }
-      if (saveBtn) {
-        saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
-      }
+      if (saveBtn) saveBtn.classList.toggle('is-saved', saved.some(item => item.id === id));
     }
 
     const translations = {
@@ -766,10 +926,18 @@
         intro_text: "The online gallery presents paintings by Angelina Aпетова — an artist whose works combine poetic imagery, emotional depth, and a refined sense of form.",
         intro_link: "About the artist",
         modal_cart_title: "Shopping Cart", modal_saved_title: "Saved Paintings", modal_auth_title: "Registration",
-        form_name: "Name", form_email: "Email", form_password: "Password", btn_register: "Register", btn_login: "Log In", btn_logout: "Log Out", btn_checkout: "Proceed to Checkout",
+        form_name: "Name", form_email: "Email", form_password: "Password", form_phone: "Phone", form_telegram: "Telegram", form_comment: "Comment",
+        btn_register: "Register", btn_login: "Log In", btn_logout: "Log Out", 
+        btn_checkout: "Proceed to Checkout", btn_send_order: "Send Order", btn_view_orders: "View Orders",
+        checkout_title: "Checkout", orders_title: "Orders", orders_loading: "Loading...", orders_empty: "No orders yet",
         auth_have_account: "Already have an account?", auth_login_link: "Log In", auth_no_account: "Don't have an account?", auth_register_link: "Register",
         empty_cart: "Your cart is empty", empty_saved: "No saved paintings yet", back_to_shop: "Continue shopping",
         back_to_catalog: "Back to catalog", detail_description: "Description", btn_add_to_cart: "Add to Cart",
+        no_results: "No paintings found",
+        order_success: "Order sent! We will contact you soon.",
+        order_error: "Error sending order. Please try again.",
+        order_required: "Please fill in all required fields (Name, Email, Phone)",
+        order_date: "Date", order_name: "Name", order_email: "Email", order_phone: "Phone", order_telegram: "Telegram", order_comment: "Comment", order_total: "Total", order_items: "Items", order_delete: "Delete",
         err_email_used: "This email is already registered. Please log in.", err_invalid_email: "Invalid email format", err_weak_password: "Password must be at least 6 characters", err_wrong_password: "Wrong email or password", err_generic: "An error occurred. Please try again.", err_name_required: "Please enter your name"
       },
       ru: {
@@ -779,10 +947,18 @@
         intro_text: "Онлайн-галерея представляет картины Ангелины Апетовой — художницы, чьи работы сочетают поэтичность образов, эмоциональную глубину и утонченное чувство формы.",
         intro_link: "О художнице",
         modal_cart_title: "Корзина", modal_saved_title: "Сохраненные", modal_auth_title: "Регистрация",
-        form_name: "Имя", form_email: "Email", form_password: "Пароль", btn_register: "Зарегистрироваться", btn_login: "Войти", btn_logout: "Выйти", btn_checkout: "Перейти к оформлению",
+        form_name: "Имя", form_email: "Email", form_password: "Пароль", form_phone: "Телефон", form_telegram: "Telegram", form_comment: "Комментарий",
+        btn_register: "Зарегистрироваться", btn_login: "Войти", btn_logout: "Выйти",
+        btn_checkout: "Перейти к оформлению", btn_send_order: "Отправить заказ", btn_view_orders: "Просмотр заказов",
+        checkout_title: "Оформление заказа", orders_title: "Заказы", orders_loading: "Загрузка...", orders_empty: "Заказов пока нет",
         auth_have_account: "Уже есть аккаунт?", auth_login_link: "Войти", auth_no_account: "Нет аккаунта?", auth_register_link: "Зарегистрироваться",
         empty_cart: "Корзина пуста", empty_saved: "Сохраненных картин пока нет", back_to_shop: "Вернуться к покупкам",
         back_to_catalog: "Вернуться в каталог", detail_description: "Описание", btn_add_to_cart: "В корзину",
+        no_results: "Картины не найдены",
+        order_success: "Заказ отправлен! Мы свяжемся с вами в ближайшее время.",
+        order_error: "Ошибка при отправке заказа. Пожалуйста, попробуйте ещё раз.",
+        order_required: "Пожалуйста, заполните все обязательные поля (Имя, Email, Телефон)",
+        order_date: "Дата", order_name: "Имя", order_email: "Email", order_phone: "Телефон", order_telegram: "Telegram", order_comment: "Комментарий", order_total: "Итого", order_items: "Товары", order_delete: "Удалить",
         err_email_used: "Этот email уже зарегистрирован. Пожалуйста, войдите.", err_invalid_email: "Неверный формат email", err_weak_password: "Пароль должен быть не менее 6 символов", err_wrong_password: "Неверный email или пароль", err_generic: "Произошла ошибка. Попробуйте ещё раз.", err_name_required: "Пожалуйста, введите имя"
       }
     };
@@ -817,7 +993,6 @@
       document.getElementById('savedBadge').classList.toggle('show', saved.length > 0);
     }
 
-    // Обновляет визуальное состояние кнопок на карточках
     function updateCardButtonsState(id) {
       const card = document.querySelector(`.product-card[data-id="${id}"]`);
       if (!card) return;
@@ -843,9 +1018,7 @@
         try {
           const userRef = doc(db, 'users', currentUser.uid);
           await setDoc(userRef, { cart: cart }, { merge: true });
-        } catch (e) {
-          console.error('Firebase cart update error:', e);
-        }
+        } catch (e) { console.error('Firebase cart update error:', e); }
       } else {
         localStorage.setItem('cart', JSON.stringify(cart));
       }
@@ -871,9 +1044,7 @@
         try {
           const userRef = doc(db, 'users', currentUser.uid);
           await setDoc(userRef, { saved: saved }, { merge: true });
-        } catch (e) {
-          console.error('Firebase saved update error:', e);
-        }
+        } catch (e) { console.error('Firebase saved update error:', e); }
       } else {
         localStorage.setItem('saved', JSON.stringify(saved));
       }
@@ -932,10 +1103,157 @@
     document.getElementById('cartBtn').addEventListener('click', () => { renderCart(); showView('cartView'); });
     document.getElementById('savedBtn').addEventListener('click', () => { renderSaved(); showView('savedView'); });
 
+    // ==========================================
+    // ОФОРМЛЕНИЕ ЗАКАЗА — СОХРАНЕНИЕ В FIRESTORE
+    // ==========================================
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      document.getElementById('checkoutModal').classList.add('is-open');
+    });
+
+    document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('checkoutName').value.trim();
+      const email = document.getElementById('checkoutEmail').value.trim();
+      const phone = document.getElementById('checkoutPhone').value.trim();
+      const telegram = document.getElementById('checkoutTelegram').value.trim();
+      const comment = document.getElementById('checkoutComment').value.trim();
+      const submitBtn = document.getElementById('checkoutSubmitBtn');
+      const messageEl = document.getElementById('checkoutMessage');
+      
+      // Обязательные поля: имя, email, телефон
+      if (!name || !email || !phone) {
+        messageEl.textContent = translations[currentLang].order_required;
+        messageEl.className = 'checkout-message';
+        return;
+      }
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="loading-spinner"></span>${translations[currentLang].btn_send_order}`;
+      messageEl.textContent = '';
+      
+      const cartItems = cart.map(item => ({ title: item.title, price: item.price }));
+      const total = cart.reduce((sum, item) => sum + Number(item.price), 0);
+      
+      const orderData = {
+        name: name,
+        email: email,
+        phone: phone,
+        telegram: telegram || '—',
+        comment: comment || '—',
+        items: cartItems,
+        total: total,
+        createdAt: new Date().toISOString(),
+        userId: currentUser ? currentUser.uid : 'guest'
+      };
+      
+      try {
+        await addDoc(collection(db, 'orders'), orderData);
+        
+        messageEl.textContent = translations[currentLang].order_success;
+        messageEl.className = 'checkout-message success';
+        document.getElementById('checkoutForm').reset();
+        
+        cart = [];
+        if (currentUser) {
+          const userRef = doc(db, 'users', currentUser.uid);
+          await setDoc(userRef, { cart: [] }, { merge: true });
+        } else {
+          localStorage.setItem('cart', JSON.stringify(cart));
+        }
+        updateBadges();
+        renderCart();
+        
+        setTimeout(() => {
+          document.getElementById('checkoutModal').classList.remove('is-open');
+          messageEl.textContent = '';
+        }, 2500);
+      } catch (error) {
+        console.error('Order save error:', error);
+        messageEl.textContent = translations[currentLang].order_error;
+        messageEl.className = 'checkout-message';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = translations[currentLang].btn_send_order;
+      }
+    });
+
+    // ==========================================
+    // ПРОСМОТР ЗАКАЗОВ (только для админа)
+    // ==========================================
+    document.getElementById('adminOrdersBtn').addEventListener('click', async () => {
+      const container = document.getElementById('ordersContainer');
+      container.innerHTML = `<div class="orders-loading">${translations[currentLang].orders_loading}</div>`;
+      document.getElementById('ordersModal').classList.add('is-open');
+      
+      try {
+        const ordersQuery = query(collection(db, 'orders'), orderBy('createdAt', 'desc'));
+        const snapshot = await getDocs(ordersQuery);
+        
+        if (snapshot.empty) {
+          container.innerHTML = `<div class="orders-empty">${translations[currentLang].orders_empty}</div>`;
+          return;
+        }
+        
+        const t = translations[currentLang];
+        let html = '<div class="orders-list">';
+        
+        snapshot.forEach(docSnap => {
+          const order = docSnap.data();
+          const date = new Date(order.createdAt);
+          const dateStr = date.toLocaleDateString(currentLang === 'ru' ? 'ru-RU' : 'en-US', {
+            year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+          });
+          
+          const itemsHtml = order.items.map(item => 
+            `<div class="order-card-item">• ${item.title} — ${Number(item.price).toLocaleString()} RUB</div>`
+          ).join('');
+          
+          html += `
+            <div class="order-card" data-order-id="${docSnap.id}">
+              <div class="order-card-header">
+                <span class="order-card-date">${dateStr}</span>
+                <span class="order-card-total">${Number(order.total).toLocaleString()} RUB</span>
+              </div>
+              <div class="order-card-row"><strong>${t.order_name}:</strong> ${order.name}</div>
+              <div class="order-card-row"><strong>${t.order_email}:</strong> ${order.email}</div>
+              <div class="order-card-row"><strong>${t.order_phone}:</strong> ${order.phone}</div>
+              ${order.telegram && order.telegram !== '—' ? `<div class="order-card-row"><strong>${t.order_telegram}:</strong> ${order.telegram}</div>` : ''}
+              ${order.comment && order.comment !== '—' ? `<div class="order-card-row"><strong>${t.order_comment}:</strong> ${order.comment}</div>` : ''}
+              <div class="order-card-items">
+                <div class="order-card-row"><strong>${t.order_items}:</strong></div>
+                ${itemsHtml}
+              </div>
+              <span class="order-card-delete" onclick="window.deleteOrder('${docSnap.id}')">${t.order_delete}</span>
+            </div>
+          `;
+        });
+        
+        html += '</div>';
+        container.innerHTML = html;
+      } catch (error) {
+        console.error('Orders load error:', error);
+        container.innerHTML = `<div class="orders-empty">Error loading orders</div>`;
+      }
+    });
+
+    window.deleteOrder = async function(orderId) {
+      if (!confirm(currentLang === 'ru' ? 'Удалить этот заказ?' : 'Delete this order?')) return;
+      try {
+        await deleteDoc(doc(db, 'orders', orderId));
+        // Перезагружаем список
+        document.getElementById('adminOrdersBtn').click();
+      } catch (error) {
+        console.error('Order delete error:', error);
+        alert('Error deleting order');
+      }
+    };
+
     function updateAuthUI() {
       const formView = document.getElementById('authForm');
       const loggedInView = document.getElementById('loggedInView');
       const accountBtn = document.getElementById('accountBtn');
+      const adminOrdersBtn = document.getElementById('adminOrdersBtn');
 
       if (currentUser) {
         formView.style.display = 'none';
@@ -944,6 +1262,11 @@
         const displayName = currentUser.displayName || currentUser.email.split('@')[0];
         document.getElementById('userGreeting').textContent = `${currentLang === 'ru' ? 'Привет' : 'Hello'}, ${displayName}!`;
         accountBtn.innerHTML = `<span class="user-name-header">${displayName.split(' ')[0]}</span>`;
+        
+        // Показываем кнопку "View Orders" только админу
+        if (adminOrdersBtn) {
+          adminOrdersBtn.style.display = (currentUser.email === ADMIN_EMAIL) ? 'inline-block' : 'none';
+        }
       } else {
         formView.style.display = 'flex';
         document.querySelector('.auth-toggle').style.display = 'block';
@@ -989,9 +1312,7 @@
           await signInWithEmailAndPassword(auth, email, password);
         } else {
           const cred = await createUserWithEmailAndPassword(auth, email, password);
-          if (name) {
-            await updateProfile(cred.user, { displayName: name });
-          }
+          if (name) await updateProfile(cred.user, { displayName: name });
           await setDoc(doc(db, 'users', cred.user.uid), {
             name: name || email.split('@')[0],
             email: email,
@@ -1002,10 +1323,7 @@
         }
       } catch (error) {
         let errMsg = translations[currentLang].err_generic;
-        if (error.code === 'auth/email-already-in-use') {
-          errMsg = translations[currentLang].err_email_used;
-          setAuthMode(true);
-        }
+        if (error.code === 'auth/email-already-in-use') { errMsg = translations[currentLang].err_email_used; setAuthMode(true); }
         else if (error.code === 'auth/invalid-email') errMsg = translations[currentLang].err_invalid_email;
         else if (error.code === 'auth/weak-password') errMsg = translations[currentLang].err_weak_password;
         else if (error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') errMsg = translations[currentLang].err_wrong_password;
@@ -1061,9 +1379,7 @@
             });
           }
           
-          if (needsSync) {
-            await setDoc(userRef, { cart, saved }, { merge: true });
-          }
+          if (needsSync) await setDoc(userRef, { cart, saved }, { merge: true });
           
           localStorage.removeItem('cart');
           localStorage.removeItem('saved');
@@ -1080,7 +1396,6 @@
       renderSaved();
       updateAuthUI();
       
-      // Обновляем состояние кнопок на всех карточках
       document.querySelectorAll('.product-card').forEach(card => {
         const id = card.dataset.id;
         const cartBtn = card.querySelector('.cart-btn');
@@ -1091,11 +1406,14 @@
     });
 
     document.querySelectorAll('[data-close-modal]').forEach(btn => {
-      btn.addEventListener('click', (e) => e.target.closest('.modal-overlay').classList.remove('is-open'));
+      btn.addEventListener('click', (e) => {
+        const modal = e.target.closest('.modal-overlay');
+        if (modal) modal.classList.remove('is-open');
+      });
     });
-    document.getElementById('authModal').addEventListener('click', (e) => {
-      if (e.target.id === 'authModal') e.target.classList.remove('is-open');
-    });
+    document.getElementById('authModal').addEventListener('click', (e) => { if (e.target.id === 'authModal') e.target.classList.remove('is-open'); });
+    document.getElementById('checkoutModal').addEventListener('click', (e) => { if (e.target.id === 'checkoutModal') e.target.classList.remove('is-open'); });
+    document.getElementById('ordersModal').addEventListener('click', (e) => { if (e.target.id === 'ordersModal') e.target.classList.remove('is-open'); });
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const heroFrame = document.getElementById('heroFrame');
